@@ -137,28 +137,22 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
   .job:hover{background:var(--hv);box-shadow:-12px 0 0 var(--hv),14px 0 0 var(--hv)}
 }
 
-/* menu dạng tiến trình bên trái: đường chạy theo cuộn, dừng ở mục nào thì mục đó có dấu tích */
+/* menu bên trái dạng bánh xe xoay dọc: mục đang xem ở giữa, các mục khác xoay đi và mờ dần theo cuộn */
 .spy{display:none}
-@media (min-width:1280px){
-  .spy{display:block;position:fixed;left:14px;top:50%;translate:0 -50%;z-index:5;opacity:0;pointer-events:none;transition:opacity .5s}
+@media (min-width:1500px){
+  .spy{display:block;position:fixed;left:24px;top:50%;translate:0 -50%;width:160px;height:250px;z-index:5;opacity:0;pointer-events:none;transition:opacity .5s}
   .spy.show{opacity:1;pointer-events:auto}
-  .spy .trk{position:absolute;left:11px;top:23px;width:2px;height:calc(var(--n) * 46px);background:var(--line)}
-  .spy .trk b{display:block;width:100%;height:100%;background:var(--accent);transform-origin:50% 0;transform:scaleY(var(--t,0))}
-  .spy a{position:relative;display:flex;align-items:center;gap:14px;height:46px;text-decoration:none;color:var(--muted);font:600 16px var(--display);transition:color .3s}
-  .spy a i{position:relative;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--bg);transition:background .35s,border-color .35s,box-shadow .35s}
-  .spy a i::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;rotate:45deg;scale:0;transition:scale .3s}
+  .spy .trk{position:absolute;left:9px;top:24px;bottom:24px;width:2px;background:var(--line);border-radius:2px}
+  .spy .trk b{display:block;width:100%;height:100%;background:var(--accent);border-radius:2px;transform-origin:50% 0;transform:scaleY(var(--t,0))}
+  .spy .wheel{position:absolute;inset:0 0 0 28px;perspective:640px;perspective-origin:0 50%}
+  .spy a{position:absolute;left:0;top:50%;margin-top:-20px;height:40px;display:flex;align-items:center;gap:12px;white-space:nowrap;text-decoration:none;color:var(--muted);font:600 15px var(--display);transform-origin:0 50%;will-change:transform,opacity}
+  .spy a i{position:relative;flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);background:var(--bg);transition:background .35s,border-color .35s,box-shadow .35s}
+  .spy a i::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:8px;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;rotate:45deg;scale:0;transition:scale .3s}
   .spy a.done i{background:var(--accent);border-color:var(--accent)}
   .spy a.done i::after{scale:1}
-  .spy a.done{color:var(--ink)}
   .spy a.on{color:var(--ink);font-weight:700}
   .spy a.on i{box-shadow:0 0 0 5px var(--glow2)}
   .spy a:hover{color:var(--ink)}
-  .spy a span.lb{position:absolute;left:38px;white-space:nowrap;padding:3px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);opacity:0;pointer-events:none;transition:opacity .2s}
-  .spy a:hover span.lb,.spy a:focus-visible span.lb{opacity:1}
-  .spy a.on span.lb{opacity:1;background:transparent;border-color:transparent}
-}
-@media (min-width:1640px){
-  .spy a span.lb{opacity:1;background:transparent;border-color:transparent;position:static;padding:0}
 }
 
 /* chứng chỉ */
@@ -169,13 +163,13 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
 .cert a{color:var(--accent);font-weight:500}
 .cert.empty{border-style:dashed}
 
-/* thông báo nhỏ góc phải dưới */
-.toast{position:fixed;right:20px;bottom:20px;z-index:30;max-width:min(340px,calc(100vw - 40px));padding:14px 38px 14px 16px;border:1px solid var(--line);border-radius:14px;
-  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 36px -14px rgba(0,0,0,.45);
-  font-size:14.5px;line-height:1.5;opacity:0;translate:0 14px;visibility:hidden;transition:opacity 1.4s ease,translate 1.4s ease,visibility 0s 1.4s}
-.toast.show{opacity:1;translate:0 0;visibility:visible;transition:opacity 1.4s ease,translate 1.4s ease,visibility 0s}
-.toast cite{display:block;margin-top:4px;font:12px var(--mono);color:var(--muted);font-style:normal}
-.toast button{all:unset;position:absolute;top:6px;right:6px;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;cursor:pointer;color:var(--muted);font-size:18px;line-height:1}
+/* thông báo nhỏ góc phải dưới: gọn, trong mờ, không chặn thao tác bên dưới */
+.toast{position:fixed;right:14px;bottom:14px;z-index:30;width:max-content;max-width:min(250px,calc(100vw - 28px));padding:9px 30px 9px 12px;border:1px solid var(--line);border-radius:12px;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 26px -14px rgba(0,0,0,.4);
+  font-size:13px;line-height:1.45;opacity:0;translate:0 12px;visibility:hidden;transition:opacity 1.4s ease,translate 1.4s ease,visibility 0s 1.4s}
+.toast.show{opacity:.96;translate:0 0;visibility:visible;transition:opacity 1.4s ease,translate 1.4s ease,visibility 0s}
+.toast cite{display:block;margin-top:2px;font:11.5px var(--mono);color:var(--muted);font-style:normal}
+.toast button{all:unset;position:absolute;top:3px;right:3px;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;cursor:pointer;pointer-events:auto;color:var(--muted);font-size:16px;line-height:1}
 .toast button:hover{color:var(--ink)}
 .toast button:focus-visible{outline:2px solid var(--accent)}
 
@@ -259,14 +253,14 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
   <div id="progress" aria-hidden="true"></div>
 </header>
 
-<nav class="spy" aria-label="Mục lục" style="--n:5"><div class="trk" aria-hidden="true"><b></b></div>
-  <a href="#experience"><i aria-hidden="true"></i><span class="lb"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></span></a>
-  <a href="#skills"><i aria-hidden="true"></i><span class="lb"><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></span></a>
-  <a href="#cases"><i aria-hidden="true"></i><span class="lb"><span lang="vi">Case study</span><span lang="en">Case studies</span></span></a>
-  <a href="#projects"><i aria-hidden="true"></i><span class="lb"><span lang="vi">Dự án</span><span lang="en">Projects</span></span></a>
-  <a href="#certs"><i aria-hidden="true"></i><span class="lb"><span lang="vi">Chứng chỉ</span><span lang="en">Certificates</span></span></a>
-  <a href="#contact"><i aria-hidden="true"></i><span class="lb"><span lang="vi">Liên hệ</span><span lang="en">Contact</span></span></a>
-</nav>
+<nav class="spy" aria-label="Mục lục"><div class="trk" aria-hidden="true"><b></b></div><div class="wheel">
+  <a href="#experience"><i aria-hidden="true"></i><span><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></span></a>
+  <a href="#skills"><i aria-hidden="true"></i><span><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></span></a>
+  <a href="#cases"><i aria-hidden="true"></i><span><span lang="vi">Case study</span><span lang="en">Case studies</span></span></a>
+  <a href="#projects"><i aria-hidden="true"></i><span><span lang="vi">Dự án</span><span lang="en">Projects</span></span></a>
+  <a href="#certs"><i aria-hidden="true"></i><span><span lang="vi">Chứng chỉ</span><span lang="en">Certificates</span></span></a>
+  <a href="#contact"><i aria-hidden="true"></i><span><span lang="vi">Liên hệ</span><span lang="en">Contact</span></span></a>
+</div></nav>
 <main id="top">
 <div class="wrap">
 
@@ -489,17 +483,14 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
 
   /* thông báo nhỏ góc phải dưới: ngẫu nhiên, thưa, hiện và mờ từ từ, tắt được */
   var msgs=[
-    ['SY-SUBRC = 0. Everything is fine. Probably.','SY-SUBRC = 0. Mọi thứ ổn. Chắc vậy.'],
-    ['No short dumps were harmed in the making of this page.','Không có short dump nào bị tổn hại khi làm trang này.'],
-    ['Coffee loaded. Ready to ABAP.','Cà phê đã nạp. Sẵn sàng ABAP.'],
-    ['It works on DEV. Transport to PRD at your own risk.','Chạy ngon trên DEV. Transport lên PRD thì tự chịu rủi ro nhé.'],
-    ['Thanks for stopping by. Scrolling is free, hiring is optional.','Cảm ơn đã ghé qua. Cuộn trang miễn phí, tuyển dụng thì tùy bạn.'],
-    ['Even a SELECT * deserves kindness. Have a great day!','SELECT * cũng xứng đáng được tử tế. Chúc bạn một ngày vui!'],
-    ['Friendly reminder: take a sip of water and unclench your jaw.','Nhắc nhẹ: uống ngụm nước và thả lỏng vai nhé.'],
-    ['"Talk is cheap. Show me the code."','"Nói thì dễ. Cho tôi xem code đi."','Linus Torvalds'],
-    ['"Premature optimization is the root of all evil."','"Tối ưu sớm là gốc rễ của mọi tai họa."','Donald Knuth'],
-    ['"Simplicity is prerequisite for reliability."','"Sự đơn giản là điều kiện tiên quyết của độ tin cậy."','Edsger W. Dijkstra'],
-    ['"Programs must be written for people to read, and only incidentally for machines to execute."','"Chương trình trước hết viết cho người đọc, máy chạy chỉ là chuyện phụ."','Abelson & Sussman']
+    ['SY-SUBRC = 0. Everything is fine. Probably. 😅','SY-SUBRC = 0. Mọi thứ ổn. Chắc vậy. 😅'],
+    ['No bugs here, only surprise features waiting for ST22. 🐛','Không có bug đâu, chỉ có tính năng bất ngờ đang chờ ST22. 🐛'],
+    ['Coffee loaded. Ready to ABAP. ☕','Cà phê đã nạp. Sẵn sàng ABAP. ☕'],
+    ['Thanks for stopping by. Scrolling is free, hiring is optional. 👋','Cảm ơn đã ghé qua. Cuộn trang miễn phí, tuyển dụng thì tùy bạn. 👋'],
+    ['Friendly reminder: take a sip of water and unclench your jaw. 💧','Nhắc nhẹ: uống ngụm nước và thả lỏng vai nhé. 💧'],
+    ['You\'ve got this. One small step at a time! 💪','Bạn làm được mà. Từng bước nhỏ thôi! 💪'],
+    ['Great things take time. Keep going! 🌱','Việc lớn cần thời gian. Cứ đi tiếp nhé! 🌱'],
+    ['"Talk is cheap. Show me the code." 💻','"Nói thì dễ. Cho tôi xem code đi." 💻','Linus Torvalds']
   ];
   var toast=d.getElementById('toast'),tt=d.getElementById('toast-t'),stopped=false,shown=0,last=-1,timer;
   try{stopped=sessionStorage.getItem('toastOff')==='1'}catch(e){}
@@ -540,8 +531,15 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
     if(scrollY+ih*.2>=tops[0]){y=Math.max(y,tops[0]);var k=0;while(k<tops.length-1&&y>=tops[k+1])k++;t=k<tops.length-1?k+(y-tops[k])/(tops[k+1]-tops[k]):k}
     spyBox.classList.toggle('show',t>=0);
     spyBox.style.setProperty('--t',Math.max(0,Math.min(1,t/(ids.length-1))));
-    var cur=Math.floor(t+.02);
-    spy.forEach(function(a,i){a.classList.toggle('done',i<=cur);a.classList.toggle('on',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+    var cur=Math.floor(t+.02),near=Math.round(t);
+    spy.forEach(function(a,i){
+      var dd=Math.max(-2.4,Math.min(2.4,i-Math.max(0,t))),ad=Math.abs(dd),th=dd*38*Math.PI/180,R=84,op=Math.max(0,1-ad*.6);
+      var ty=R*Math.sin(th),tz=R*(Math.cos(th)-1);
+      a.style.transform=reduce?'translateY('+(dd*46)+'px)':'translate3d(0,'+ty.toFixed(1)+'px,'+tz.toFixed(1)+'px) rotateX('+(-dd*38).toFixed(1)+'deg) rotateY(-14deg)';
+      a.style.opacity=op.toFixed(2);a.style.pointerEvents=op<.15?'none':'auto';
+      a.classList.toggle('done',i<=cur);a.classList.toggle('on',i===near);
+      if(i===near)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+    });
   }
   function prog(){var h=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';railProgress();tick=false}
   addEventListener('resize',railProgress);
