@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lê Viễn Du · SAP ABAP Developer</title>
+<meta name="description" content="Lập trình viên SAP ABAP: RICEFW trên S/4HANA và ECC, tích hợp OData/REST/RFC/PI-PO, báo cáo ALV, Adobe Forms. Đang học ABAP Cloud (CDS, RAP).">
+<style>
+:root{--bg:#fafaf9;--fg:#1c1917;--muted:#57534e;--line:#e7e5e4;--card:#fff;--accent:#0b5fff}
+@media (prefers-color-scheme:dark){:root{--bg:#131211;--fg:#f5f5f4;--muted:#a8a29e;--line:#292524;--card:#1c1917;--accent:#6ea0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)}
+nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding:12px 16px;white-space:nowrap;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--fg)}
+header.hero{padding:72px 0 40px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15;margin:0 0 8px}
+.role{color:var(--accent);font-weight:600;margin:0 0 16px}
+.lead{max-width:60ch;color:var(--muted);margin:0 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--fg);font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:1.4rem;margin:0 0 20px}
+h3{font-size:1.05rem;margin:0 0 4px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.tl{border-left:2px solid var(--line);padding-left:20px;margin-left:4px}
+.tl .item{position:relative;margin-bottom:28px}
+.tl .item::before{content:"";position:absolute;left:-27px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+ul{padding-left:20px;margin:8px 0}
+li{margin:4px 0}
+.cs dt{font-weight:600;margin-top:10px}
+.cs dd{margin:2px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a href="#about">Giới thiệu</a><a href="#skills">Kỹ năng</a><a href="#experience">Kinh nghiệm</a><a href="#cases">Case study</a><a href="#projects">Dự án</a><a href="#contact">Liên hệ</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Lê Viễn Du</h1>
+<p class="role">SAP ABAP Developer · TP. Hồ Chí Minh</p>
+<p class="lead">Hơn 2 năm phát triển RICEFW trên S/4HANA và ECC cho khách hàng bán lẻ và sản xuất. Mạnh ở tích hợp hệ thống, báo cáo ALV dùng SQL phức tạp và điều tra lỗi dữ liệu trên production.</p>
+<div class="btns">
+<a class="btn primary" href="#cases">Xem case study</a>
+<a class="btn" href="#contact">Liên hệ</a>
+</div>
+</div></header>
+
+<main class="wrap">
+
+<section id="about">
+<h2>Giới thiệu</h2>
+<p>Tôi phát triển và hỗ trợ SAP cho các phân hệ FI, SD, MM/WM và HCM. Công việc hằng ngày gồm viết OData/REST/RFC để tích hợp SAP PI/PO, dựng báo cáo ALV, sửa Adobe Forms và tìm nguyên nhân gốc khi số liệu trên production lệch.</p>
+<p>Hiện tôi đang học ABAP Cloud (CDS, RAP) và dùng AI qua MCP trong quy trình lập trình ABAP.</p>
+</section>
+
+<section id="skills">
+<h2>Kỹ năng</h2>
+<div class="grid">
+<div class="card"><h3>SAP ABAP</h3><p>ABAP OO, ALV (CL_SALV_TABLE), BAPI, BAdI và enhancement, Data Dictionary, background job.</p></div>
+<div class="card"><h3>Tích hợp</h3><p>SAP Gateway OData (deep entity), REST, SOAP, RFC, IDoc, SAP PI/PO.</p></div>
+<div class="card"><h3>Biểu mẫu và đầu ra</h3><p>Adobe Forms (LiveCycle Designer, ADS), SmartForms, Excel, email CL_BCS.</p></div>
+<div class="card"><h3>ABAP nâng cao</h3><p>RTTI/RTTS, dynamic SQL, ADBC/Native SQL, CTE, debug ST22/ST04.</p></div>
+<div class="card"><h3>Phân hệ</h3><p>FI (FI-AA), SD, MM/WM, HCM.</p></div>
+<div class="card"><h3>Công cụ</h3><p>SAP GUI, Eclipse ADT, VS Code, Git, Postman, Jira, Claude và Cline qua MCP.</p></div>
+</div>
+<p style="margin-top:16px"><span class="tag">Đang học: CDS Views</span><span class="tag">RAP</span><span class="tag">SAP BTP</span><span class="tag">Fiori</span></p>
+</section>
+
+<section id="experience">
+<h2>Kinh nghiệm</h2>
+<div class="tl">
+<div class="item">
+<h3>Lập trình viên SAP ABAP · NGSC</h3>
+<p class="meta">Hiện tại · TP. Hồ Chí Minh</p>
+<p>Phát triển và hỗ trợ dự án SAP S/4HANA (ABAP Platform 2020), phân hệ FI, SD, MM và HCM: báo cáo mua hàng, gửi báo cáo tự động qua email, hạch toán chứng từ bằng BAPI, Adobe Forms, xử lý dữ liệu HR.</p>
+</div>
+<div class="item">
+<h3>Lập trình viên SAP ABAP · FPT Information System</h3>
+<p class="meta">09/2024 – 11/2025 · TP. Hồ Chí Minh</p>
+<p>4 dự án triển khai và hỗ trợ SAP S/4HANA và ECC: tích hợp OData/REST/RFC qua PI/PO, báo cáo ALV, enhance BAdI cho HCM, đồng bộ material master sang hệ thống kho tự động.</p>
+</div>
+<div class="item">
+<h3>Cử nhân Kỹ thuật Máy tính · Đại học Bách khoa, ĐHQG TP. Hồ Chí Minh</h3>
+<p class="meta">2019 – 2024</p>
+</div>
+</div>
+</section>
+
+<section id="cases">
+<h2>Case study</h2>
+<div class="grid">
+
+<article class="card cs"><h3>Báo cáo tài sản bỏ sót giao dịch</h3>
+<dl>
+<dt>Vấn đề</dt><dd>Báo cáo tài sản cố định (FI-AA) trên production thiếu giao dịch credit memo.</dd>
+<dt>Cách làm</dt><dd>Đối chiếu chứng từ và điều kiện lọc, xác định chứng từ được hạch toán vào tài khoản G/L nằm ngoài điều kiện lọc HKONT.</dd>
+</dl></article>
+
+<article class="card cs"><h3>Open SQL và Native SQL lệch số dòng</h3>
+<dl>
+<dt>Vấn đề</dt><dd>Cùng truy vấn trên ACDOCA nhưng Open SQL và Native SQL trả về số dòng khác nhau.</dd>
+<dt>Cách làm</dt><dd>Kiểm tra lọc client, số thập phân ngầm định của VND và cách dựng mệnh đề IN từ range table.</dd>
+</dl></article>
+
+<article class="card cs"><h3>Tích hợp SAP với PI/PO bằng OData deep entity</h3>
+<dl>
+<dt>Vấn đề</dt><dd>Cần nhận và đẩy dữ liệu danh mục (Vendor, Bank, Cost Center) giữa SAP ECC và PI/PO.</dd>
+<dt>Cách làm</dt><dd>Phát triển OData service với deep entity, lớp ABAP validate và mapping, cấu hình RFC destination, communication channel; debug bằng Postman và PI/PO Message Monitoring.</dd>
+</dl></article>
+
+<article class="card cs"><h3>Đồng bộ material master sang kho tự động</h3>
+<dl>
+<dt>Vấn đề</dt><dd>Dữ liệu vật tư cần đồng bộ sang hệ thống kho tự động và theo dõi được bản ghi lỗi.</dd>
+<dt>Cách làm</dt><dd>Enhance MM02/MM06, xây dựng bảng staging và mapping, báo cáo ALV theo dõi trạng thái và chức năng xử lý lại bản ghi lỗi bằng background job.</dd>
+</dl></article>
+
+</div>
+</section>
+
+<section id="projects">
+<h2>Dự án và công cụ tự phát triển</h2>
+<div class="grid">
+<div class="card"><h3>ZSQL_TOOL</h3><p>Nhập Open SQL trên selection screen, tự chuyển sang Native SQL và chạy qua ADBC (CL_SQL_STATEMENT), hiển thị bằng ALV. Phiên bản 2 hỗ trợ JOIN nhiều bảng, CTE, subquery, GROUP BY/HAVING, UNION; tạo bảng kết quả động từ metadata.</p></div>
+<div class="card"><h3>Báo cáo ALV tổng quát</h3><p>Dùng RTTI/RTTS, CREATE DATA, field symbol và SQL động có kiểm tra bảo mật bằng CL_ABAP_DYN_PRG; hiển thị bằng CL_SALV_TABLE và xuất Excel.</p></div>
+<div class="card"><h3>ABAP có AI hỗ trợ</h3><p>Thiết lập MCP server kết nối hệ thống DEV với VS Code (Cline) và Claude Desktop.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Liên hệ</h2>
+<p><a href="https://www.linkedin.com/in/viendu0802">LinkedIn</a> · <a href="https://github.com/VienDu0802">GitHub</a></p>
+</section>
+
+</main>
+
+<footer><div class="wrap">© 2026 Lê Viễn Du</div></footer>
+</body>
+</html>
