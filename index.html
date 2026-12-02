@@ -137,22 +137,20 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
   .job:hover{background:var(--hv);box-shadow:-12px 0 0 var(--hv),14px 0 0 var(--hv)}
 }
 
-/* menu bên trái dạng bánh xe xoay dọc: mục đang xem ở giữa, các mục khác xoay đi và mờ dần theo cuộn */
+/* menu bên trái: một đường thẳng đứng nối các node, mục đang xem sáng, các mục xa mờ dần khi cuộn */
 .spy{display:none}
-@media (min-width:1500px){
-  .spy{display:block;position:fixed;left:24px;top:50%;translate:0 -50%;width:160px;height:250px;z-index:5;opacity:0;pointer-events:none;transition:opacity .5s}
+@media (min-width:1600px){
+  .spy{display:flex;flex-direction:column;position:fixed;left:max(44px,calc((100vw - 1240px)/2 - 120px));top:50%;translate:0 -50%;z-index:5;opacity:0;pointer-events:none;transition:opacity .5s}
   .spy.show{opacity:1;pointer-events:auto}
-  .spy .trk{position:absolute;left:9px;top:24px;bottom:24px;width:2px;background:var(--line);border-radius:2px}
-  .spy .trk b{display:block;width:100%;height:100%;background:var(--accent);border-radius:2px;transform-origin:50% 0;transform:scaleY(var(--t,0))}
-  .spy .wheel{position:absolute;inset:0 0 0 28px;perspective:640px;perspective-origin:0 50%}
-  .spy a{position:absolute;left:0;top:50%;margin-top:-20px;height:40px;display:flex;align-items:center;gap:12px;white-space:nowrap;text-decoration:none;color:var(--muted);font:600 15px var(--display);transform-origin:0 50%;will-change:transform,opacity}
+  .spy::before{content:"";position:absolute;left:9px;top:26px;bottom:26px;width:2px;background:var(--line);border-radius:2px}
+  .spy a{position:relative;display:flex;align-items:center;gap:14px;height:52px;white-space:nowrap;text-decoration:none;color:var(--muted);font:600 15px var(--display);opacity:var(--o,1);transition:opacity .35s,color .3s}
+  .spy a:hover,.spy a:focus-visible{opacity:1;color:var(--ink)}
   .spy a i{position:relative;flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);background:var(--bg);transition:background .35s,border-color .35s,box-shadow .35s}
   .spy a i::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:8px;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;rotate:45deg;scale:0;transition:scale .3s}
   .spy a.done i{background:var(--accent);border-color:var(--accent)}
   .spy a.done i::after{scale:1}
   .spy a.on{color:var(--ink);font-weight:700}
   .spy a.on i{box-shadow:0 0 0 5px var(--glow2)}
-  .spy a:hover{color:var(--ink)}
 }
 
 /* chứng chỉ */
@@ -229,7 +227,7 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
   .skills{grid-template-columns:1fr}
   section{padding-top:64px}
 }
-@media (prefers-reduced-motion:reduce){.toast{translate:0 0;transition:opacity .4s}.spy .trk b,.spy a i{transition:none}html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.js .deco{opacity:var(--o);transform:none;transition:none}#progress{display:none}.deco.flow pre{animation:none}.pic,.term{animation:none}}
+@media (prefers-reduced-motion:reduce){.toast{translate:0 0;transition:opacity .4s}.spy a,.spy a i{transition:none}html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.js .deco{opacity:var(--o);transform:none;transition:none}#progress{display:none}.deco.flow pre{animation:none}.pic,.term{animation:none}}
 </style>
 </head>
 <body>
@@ -253,14 +251,14 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
   <div id="progress" aria-hidden="true"></div>
 </header>
 
-<nav class="spy" aria-label="Mục lục"><div class="trk" aria-hidden="true"><b></b></div><div class="wheel">
+<nav class="spy" aria-label="Mục lục">
   <a href="#experience"><i aria-hidden="true"></i><span><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></span></a>
   <a href="#skills"><i aria-hidden="true"></i><span><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></span></a>
   <a href="#cases"><i aria-hidden="true"></i><span><span lang="vi">Case study</span><span lang="en">Case studies</span></span></a>
   <a href="#projects"><i aria-hidden="true"></i><span><span lang="vi">Dự án</span><span lang="en">Projects</span></span></a>
   <a href="#certs"><i aria-hidden="true"></i><span><span lang="vi">Chứng chỉ</span><span lang="en">Certificates</span></span></a>
   <a href="#contact"><i aria-hidden="true"></i><span><span lang="vi">Liên hệ</span><span lang="en">Contact</span></span></a>
-</div></nav>
+</nav>
 <main id="top">
 <div class="wrap">
 
@@ -530,13 +528,10 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
     var t=-1;
     if(scrollY+ih*.2>=tops[0]){y=Math.max(y,tops[0]);var k=0;while(k<tops.length-1&&y>=tops[k+1])k++;t=k<tops.length-1?k+(y-tops[k])/(tops[k+1]-tops[k]):k}
     spyBox.classList.toggle('show',t>=0);
-    spyBox.style.setProperty('--t',Math.max(0,Math.min(1,t/(ids.length-1))));
     var cur=Math.floor(t+.02),near=Math.round(t);
     spy.forEach(function(a,i){
-      var dd=Math.max(-2.4,Math.min(2.4,i-Math.max(0,t))),ad=Math.abs(dd),th=dd*38*Math.PI/180,R=84,op=Math.max(0,1-ad*.6);
-      var ty=R*Math.sin(th),tz=R*(Math.cos(th)-1);
-      a.style.transform=reduce?'translateY('+(dd*46)+'px)':'translate3d(0,'+ty.toFixed(1)+'px,'+tz.toFixed(1)+'px) rotateX('+(-dd*38).toFixed(1)+'deg) rotateY(-14deg)';
-      a.style.opacity=op.toFixed(2);a.style.pointerEvents=op<.15?'none':'auto';
+      var ad=Math.abs(i-Math.max(0,t));
+      a.style.setProperty('--o',Math.max(.15,1-ad*.5).toFixed(2));
       a.classList.toggle('done',i<=cur);a.classList.toggle('on',i===near);
       if(i===near)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     });
