@@ -69,7 +69,14 @@ h1{font:700 clamp(2.8rem,8vw,6.2rem)/.92 var(--display);white-space:nowrap;lette
 .btn.ghost:hover{border-color:var(--ink)}
 .mail{font:500 14px var(--mono);color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0}
 .cta+.cta{margin-top:14px}
-.reach{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0 0}
+.reach{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:18px 0 0}
+.mail-btn{all:unset;cursor:pointer;font:500 14px var(--mono);color:var(--muted);border-bottom:1px dashed var(--line);padding:6px 0}
+.mail-btn:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.mail-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.who{display:flex;align-items:center;gap:16px;margin:0 0 22px}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 28%;
+  border:2px solid var(--accent);box-shadow:0 0 0 6px var(--glow2),0 14px 30px -14px rgba(10,24,48,.6);background:#fff}
+.who .role{margin:0}
 .mail:hover{color:var(--ink)}
 
 /* terminal */
@@ -186,10 +193,13 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
 
 <div class="hero">
   <div>
-    <p class="role">SAP ABAP Developer · Ho Chi Minh City</p>
+    <div class="who">
+      <img class="avatar" src="avatar.jpg" width="84" height="84" alt="Ảnh chân dung Lê Viễn Du" decoding="async">
+      <p class="role"><span lang="vi">Lập trình viên SAP ABAP · TP. Hồ Chí Minh</span><span lang="en">SAP ABAP Developer · Ho Chi Minh City</span></p>
+    </div>
     <h1>Lê Viễn Du</h1>
     <p class="lede">
-      <span lang="vi">Hơn 2 năm phát triển RICEFW trên S/4HANA và ECC cho khách hàng bán lẻ và sản xuất. Mạnh ở tích hợp hệ thống, báo cáo ALV dùng SQL phức tạp và điều tra lỗi dữ liệu trên production.</span>
+      <span lang="vi">Tôi làm SAP ABAP hơn 2 năm, chủ yếu là RICEFW trên S/4HANA và ECC cho các doanh nghiệp bán lẻ và sản xuất. Việc tôi làm nhiều nhất là nối SAP với các hệ thống khác, viết báo cáo ALV cho những truy vấn phức tạp, và lần ra nguyên nhân khi số liệu trên production bị lệch.</span>
       <span lang="en">Over 2 years building RICEFW on S/4HANA and ECC for retail and manufacturing clients. Strong in system integration, ALV reports with complex SQL, and tracing data issues in production.</span>
     </p>
     <div class="cta">
@@ -198,8 +208,7 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
     </div>
     <!-- Nút tải CV: thêm lại khi có PDF 2026 (đã bỏ tên khách hàng) -->
     <p class="reach">
-      <a class="mail" href="mailto:viendu0802@gmail.com">viendu0802@gmail.com</a>
-      <a class="mail" href="tel:+84973771321">0973771321</a>
+      <button type="button" class="mail-btn" data-u="2080udneiv" data-d="moc.liamg" aria-live="polite"><span lang="vi">Hiện email</span><span lang="en">Show email</span></button>
     </p>
   </div>
   <div class="term" aria-label="Illustrative ABAP code" role="img">
@@ -211,57 +220,57 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
 <section id="cases" aria-labelledby="h-cases">
   <div class="deco alv" aria-hidden="true"></div>
   <p class="eyebrow">Case study</p>
-  <h2 id="h-cases"><span lang="vi">Những ca đã tự tay gỡ</span><span lang="en">Problems I tracked down</span></h2>
+  <h2 id="h-cases"><span lang="vi">Vài lỗi khó tôi đã gỡ</span><span lang="en">Problems I tracked down</span></h2>
 
   <article class="case reveal">
     <div>
-      <h3><span lang="vi">Báo cáo tài sản bỏ sót giao dịch</span><span lang="en">Asset report missing transactions</span></h3>
+      <h3><span lang="vi">Báo cáo tài sản thiếu credit memo</span><span lang="en">Asset report missing transactions</span></h3>
       <div class="tags"><span>FI-AA</span><span>G/L</span><span>HKONT</span></div>
     </div>
     <dl>
       <dt><span lang="vi">Vấn đề</span><span lang="en">Problem</span></dt>
-      <dd><span lang="vi">Báo cáo tài sản cố định (FI-AA) trên production thiếu giao dịch credit memo.</span><span lang="en">The fixed-asset report (FI-AA) in production was missing credit memo transactions.</span></dd>
+      <dd><span lang="vi">Báo cáo tài sản cố định (FI-AA) trên production không hiện các giao dịch credit memo.</span><span lang="en">The fixed-asset report (FI-AA) in production was missing credit memo transactions.</span></dd>
       <dt><span lang="vi">Cách làm</span><span lang="en">Approach</span></dt>
-      <dd><span lang="vi">Đối chiếu chứng từ với điều kiện lọc, xác định chứng từ được hạch toán vào tài khoản G/L nằm ngoài điều kiện lọc HKONT.</span><span lang="en">Cross-checked documents against the filter conditions and found documents posted to a G/L account outside the HKONT filter.</span></dd>
+      <dd><span lang="vi">So từng chứng từ với điều kiện lọc của báo cáo thì thấy chúng được hạch toán vào một tài khoản G/L không nằm trong bộ lọc HKONT.</span><span lang="en">Cross-checked documents against the filter conditions and found documents posted to a G/L account outside the HKONT filter.</span></dd>
     </dl>
   </article>
 
   <article class="case reveal">
     <div>
-      <h3><span lang="vi">Open SQL và Native SQL lệch số dòng</span><span lang="en">Open SQL and Native SQL returning different row counts</span></h3>
+      <h3><span lang="vi">Cùng một truy vấn, hai kết quả khác nhau</span><span lang="en">Open SQL and Native SQL returning different row counts</span></h3>
       <div class="tags"><span>ACDOCA</span><span>Open SQL</span><span>ADBC</span></div>
     </div>
     <dl>
       <dt><span lang="vi">Vấn đề</span><span lang="en">Problem</span></dt>
-      <dd><span lang="vi">Cùng một truy vấn trên ACDOCA nhưng Open SQL và Native SQL trả về số dòng khác nhau.</span><span lang="en">The same query on ACDOCA returned different row counts in Open SQL and Native SQL.</span></dd>
+      <dd><span lang="vi">Một truy vấn trên ACDOCA chạy bằng Open SQL và Native SQL lại ra số dòng khác nhau.</span><span lang="en">The same query on ACDOCA returned different row counts in Open SQL and Native SQL.</span></dd>
       <dt><span lang="vi">Cách làm</span><span lang="en">Approach</span></dt>
-      <dd><span lang="vi">Kiểm tra lọc client, số thập phân ngầm định của VND và cách dựng mệnh đề IN từ range table.</span><span lang="en">Checked client filtering, the implicit decimal places of VND, and how the IN clause is built from a range table.</span></dd>
+      <dd><span lang="vi">Kiểm tra lần lượt ba chỗ dễ gây lệch: lọc theo client, số thập phân ngầm của tiền VND, và cách dựng mệnh đề IN từ range table.</span><span lang="en">Checked client filtering, the implicit decimal places of VND, and how the IN clause is built from a range table.</span></dd>
     </dl>
   </article>
 
   <article class="case reveal">
     <div>
-      <h3><span lang="vi">Tích hợp SAP với PI/PO bằng OData deep entity</span><span lang="en">Integrating SAP with PI/PO through OData deep entity</span></h3>
+      <h3><span lang="vi">Đưa dữ liệu danh mục qua lại giữa SAP và PI/PO</span><span lang="en">Integrating SAP with PI/PO through OData deep entity</span></h3>
       <div class="tags"><span>OData</span><span>PI/PO</span><span>RFC</span><span>Postman</span></div>
     </div>
     <dl>
       <dt><span lang="vi">Vấn đề</span><span lang="en">Problem</span></dt>
-      <dd><span lang="vi">Cần nhận và đẩy dữ liệu danh mục (Vendor, Bank, Cost Center) giữa SAP ECC và PI/PO.</span><span lang="en">Master data (Vendor, Bank, Cost Center) had to flow both ways between SAP ECC and PI/PO.</span></dd>
+      <dd><span lang="vi">Dữ liệu Vendor, Bank và Cost Center phải được nhận vào và đẩy ra giữa SAP ECC và PI/PO.</span><span lang="en">Master data (Vendor, Bank, Cost Center) had to flow both ways between SAP ECC and PI/PO.</span></dd>
       <dt><span lang="vi">Cách làm</span><span lang="en">Approach</span></dt>
-      <dd><span lang="vi">Phát triển OData service với deep entity, lớp ABAP validate và mapping, cấu hình RFC destination và communication channel; debug bằng Postman và PI/PO Message Monitoring.</span><span lang="en">Built an OData service with deep entity and an ABAP layer for validation and mapping, configured the RFC destination and communication channel, and debugged with Postman and PI/PO Message Monitoring.</span></dd>
+      <dd><span lang="vi">Viết OData service dạng deep entity, thêm một lớp ABAP lo việc kiểm tra và mapping dữ liệu, rồi cấu hình RFC destination và communication channel. Khi có lỗi thì dò bằng Postman và PI/PO Message Monitoring.</span><span lang="en">Built an OData service with deep entity and an ABAP layer for validation and mapping, configured the RFC destination and communication channel, and debugged with Postman and PI/PO Message Monitoring.</span></dd>
     </dl>
   </article>
 
   <article class="case reveal">
     <div>
-      <h3><span lang="vi">Đồng bộ material master sang kho tự động</span><span lang="en">Syncing material master to an automated warehouse</span></h3>
+      <h3><span lang="vi">Đồng bộ vật tư sang kho tự động</span><span lang="en">Syncing material master to an automated warehouse</span></h3>
       <div class="tags"><span>MM02</span><span>MM06</span><span>Staging</span><span>ALV</span></div>
     </div>
     <dl>
       <dt><span lang="vi">Vấn đề</span><span lang="en">Problem</span></dt>
-      <dd><span lang="vi">Dữ liệu vật tư cần đồng bộ sang hệ thống kho tự động và theo dõi được bản ghi lỗi.</span><span lang="en">Material data had to sync to the automated warehouse system, with failed records visible.</span></dd>
+      <dd><span lang="vi">Dữ liệu vật tư phải sang được hệ thống kho tự động, và bản ghi nào lỗi thì phải nhìn thấy để xử lý.</span><span lang="en">Material data had to sync to the automated warehouse system, with failed records visible.</span></dd>
       <dt><span lang="vi">Cách làm</span><span lang="en">Approach</span></dt>
-      <dd><span lang="vi">Enhance MM02/MM06, xây dựng bảng staging và mapping, báo cáo ALV theo dõi trạng thái, xử lý lại bản ghi lỗi bằng background job.</span><span lang="en">Enhanced MM02/MM06, built staging and mapping tables and an ALV status monitor, and reprocessed failed records with a background job.</span></dd>
+      <dd><span lang="vi">Enhance MM02/MM06, đưa dữ liệu qua bảng staging và mapping, làm báo cáo ALV theo dõi trạng thái và cho chạy lại bản ghi lỗi bằng background job.</span><span lang="en">Enhanced MM02/MM06, built staging and mapping tables and an ALV status monitor, and reprocessed failed records with a background job.</span></dd>
     </dl>
   </article>
 </section>
@@ -274,8 +283,8 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
   rt_result = VALUE #( FOR ls IN it_items
                        ( id = ls-id ) ).
 ENDMETHOD.</pre>
-  <p class="eyebrow"><span lang="vi">Kỹ năng và công nghệ</span><span lang="en">Skills and technology</span></p>
-  <h2 id="h-skills"><span lang="vi">Bộ công cụ hằng ngày</span><span lang="en">Daily toolbox</span></h2>
+  <p class="eyebrow"><span lang="vi">Kỹ năng</span><span lang="en">Skills and technology</span></p>
+  <h2 id="h-skills"><span lang="vi">Những thứ tôi dùng hằng ngày</span><span lang="en">Daily toolbox</span></h2>
   <div class="skills">
     <div class="skill reveal"><h3>SAP ABAP</h3><div class="chips"><span>ABAP OO</span><span>ALV · CL_SALV_TABLE</span><span>BAPI</span><span>BAdI</span><span>Enhancement</span><span>Data Dictionary</span><span>Background job</span></div></div>
     <div class="skill reveal"><h3><span lang="vi">Tích hợp</span><span lang="en">Integration</span></h3><div class="chips"><span>OData · deep entity</span><span>REST</span><span>SOAP</span><span>RFC</span><span>IDoc</span><span>SAP PI/PO</span></div></div>
@@ -290,17 +299,17 @@ ENDMETHOD.</pre>
 <section id="experience" aria-labelledby="h-experience">
   <div class="deco orbit" aria-hidden="true"></div>
   <p class="eyebrow"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></p>
-  <h2 id="h-experience"><span lang="vi">Hành trình</span><span lang="en">Where I have worked</span></h2>
+  <h2 id="h-experience"><span lang="vi">Nơi tôi đã làm</span><span lang="en">Where I have worked</span></h2>
   <div class="tl">
     <div class="job reveal">
       <h3>NGSC · <span lang="vi">Lập trình viên SAP ABAP</span><span lang="en">SAP ABAP Developer</span></h3>
       <p class="when"><span lang="vi">Hiện tại</span><span lang="en">Present</span> · TP. Hồ Chí Minh</p>
-      <p><span lang="vi">Phát triển và hỗ trợ dự án SAP S/4HANA (ABAP Platform 2020), phân hệ FI, SD, MM và HCM: báo cáo mua hàng, gửi báo cáo tự động qua email, hạch toán chứng từ bằng BAPI, Adobe Forms, xử lý dữ liệu HR.</span><span lang="en">Develop and support SAP S/4HANA projects (ABAP Platform 2020) across FI, SD, MM and HCM: procurement reports, scheduled email reports, document posting with BAPI, Adobe Forms, HR data handling.</span></p>
+      <p><span lang="vi">Phát triển và hỗ trợ hệ thống SAP S/4HANA cho các phân hệ FI, SD, MM và HCM: báo cáo mua hàng, báo cáo tự gửi qua email mỗi ngày, hạch toán chứng từ bằng BAPI, sửa Adobe Forms và xử lý dữ liệu nhân sự.</span><span lang="en">Develop and support SAP S/4HANA projects (ABAP Platform 2020) across FI, SD, MM and HCM: procurement reports, scheduled email reports, document posting with BAPI, Adobe Forms, HR data handling.</span></p>
     </div>
     <div class="job reveal">
       <h3>FPT Information System · <span lang="vi">Lập trình viên SAP ABAP</span><span lang="en">SAP ABAP Developer</span></h3>
       <p class="when">09/2024 – 11/2025 · TP. Hồ Chí Minh</p>
-      <p><span lang="vi">4 dự án S/4HANA và ECC: tích hợp OData/REST/RFC qua PI/PO, báo cáo ALV, enhance BAdI cho HCM, đồng bộ material master sang kho tự động.</span><span lang="en">4 S/4HANA and ECC projects: OData/REST/RFC integration through PI/PO, ALV reports, BAdI enhancements for HCM, material master sync to an automated warehouse.</span></p>
+      <p><span lang="vi">Tham gia 4 dự án S/4HANA và ECC: tích hợp OData, REST, RFC qua PI/PO; báo cáo ALV; enhance BAdI cho HCM; đồng bộ vật tư sang kho tự động.</span><span lang="en">4 S/4HANA and ECC projects: OData/REST/RFC integration through PI/PO, ALV reports, BAdI enhancements for HCM, material master sync to an automated warehouse.</span></p>
     </div>
     <div class="job reveal">
       <h3><span lang="vi">Cử nhân Kỹ thuật Máy tính</span><span lang="en">BSc in Computer Engineering</span></h3>
@@ -312,23 +321,22 @@ ENDMETHOD.</pre>
 
 <section id="projects" aria-labelledby="h-projects">
   <div class="deco glow" aria-hidden="true"></div>
-  <p class="eyebrow"><span lang="vi">Dự án tự phát triển</span><span lang="en">Side projects</span></p>
-  <h2 id="h-projects"><span lang="vi">Công cụ tự viết</span><span lang="en">Tools I built</span></h2>
-  <div class="proj reveal"><h3>ZSQL_TOOL</h3><p><span lang="vi">Nhập Open SQL trên selection screen, tự chuyển sang Native SQL và chạy qua ADBC, hiển thị bằng ALV. Bản 2 hỗ trợ JOIN nhiều bảng, CTE, subquery, GROUP BY/HAVING, UNION; tạo bảng kết quả động từ metadata.</span><span lang="en">Type Open SQL on a selection screen; it is converted to Native SQL, run through ADBC and shown in ALV. Version 2 supports multi-table JOIN, CTE, subquery, GROUP BY/HAVING and UNION, and builds the result table dynamically from metadata.</span></p></div>
-  <div class="proj reveal"><h3><span lang="vi">Báo cáo ALV tổng quát</span><span lang="en">Generic ALV report</span></h3><p><span lang="vi">RTTI/RTTS, CREATE DATA, field symbol và SQL động có kiểm tra bảo mật bằng CL_ABAP_DYN_PRG; hiển thị bằng CL_SALV_TABLE và xuất Excel.</span><span lang="en">RTTI/RTTS, CREATE DATA, field symbols and dynamic SQL checked with CL_ABAP_DYN_PRG; shown with CL_SALV_TABLE and exported to Excel.</span></p></div>
-  <div class="proj reveal"><h3><span lang="vi">ABAP có AI hỗ trợ</span><span lang="en">AI-assisted ABAP</span></h3><p><span lang="vi">MCP server kết nối hệ thống DEV với VS Code (Cline) và Claude Desktop.</span><span lang="en">An MCP server that connects the DEV system to VS Code (Cline) and Claude Desktop.</span></p></div>
+  <p class="eyebrow"><span lang="vi">Dự án cá nhân</span><span lang="en">Side projects</span></p>
+  <h2 id="h-projects"><span lang="vi">Công cụ tôi tự viết</span><span lang="en">Tools I built</span></h2>
+  <div class="proj reveal"><h3>ZSQL_TOOL</h3><p><span lang="vi">Gõ Open SQL trên selection screen, công cụ tự đổi sang Native SQL, chạy qua ADBC và hiện kết quả bằng ALV. Bản 2 chạy được JOIN nhiều bảng, CTE, subquery, GROUP BY/HAVING, UNION, và tự dựng bảng kết quả từ metadata.</span><span lang="en">Type Open SQL on a selection screen; it is converted to Native SQL, run through ADBC and shown in ALV. Version 2 supports multi-table JOIN, CTE, subquery, GROUP BY/HAVING and UNION, and builds the result table dynamically from metadata.</span></p></div>
+  <div class="proj reveal"><h3><span lang="vi">Báo cáo ALV tổng quát</span><span lang="en">Generic ALV report</span></h3><p><span lang="vi">Một báo cáo ALV dựng hoàn toàn động: RTTI/RTTS, CREATE DATA, field symbol, SQL động có kiểm tra bằng CL_ABAP_DYN_PRG, hiển thị bằng CL_SALV_TABLE và xuất ra Excel.</span><span lang="en">RTTI/RTTS, CREATE DATA, field symbols and dynamic SQL checked with CL_ABAP_DYN_PRG; shown with CL_SALV_TABLE and exported to Excel.</span></p></div>
+  <div class="proj reveal"><h3><span lang="vi">ABAP có AI hỗ trợ</span><span lang="en">AI-assisted ABAP</span></h3><p><span lang="vi">Cài MCP server để VS Code (Cline) và Claude Desktop làm việc trực tiếp với hệ thống DEV.</span><span lang="en">An MCP server that connects the DEV system to VS Code (Cline) and Claude Desktop.</span></p></div>
 </section>
 
 <div class="contact" id="contact" role="region" aria-labelledby="h-contact">
   <div class="deco glow big" aria-hidden="true"></div>
   <p class="eyebrow"><span lang="vi">Liên hệ</span><span lang="en">Contact</span></p>
-  <h2 id="h-contact"><span lang="vi">Nói chuyện về SAP?</span><span lang="en">Want to talk SAP?</span></h2>
+  <h2 id="h-contact"><span lang="vi">Cần người làm ABAP? Nhắn tôi.</span><span lang="en">Need an ABAP developer? Get in touch.</span></h2>
   <div class="links">
     <a class="btn main" href="https://www.linkedin.com/in/viendu0802" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr"> <span lang="vi">(mở tab mới)</span><span lang="en">(opens in new tab)</span></span></a>
     <a class="btn ghost" href="https://github.com/VienDu0802" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> <span lang="vi">(mở tab mới)</span><span lang="en">(opens in new tab)</span></span></a>
-    <a class="btn ghost" href="mailto:viendu0802@gmail.com">Email</a>
-    <a class="btn ghost" href="tel:+84973771321"><span lang="vi">Gọi</span><span lang="en">Call</span> 0973771321</a>
   </div>
+  <p class="reach"><button type="button" class="mail-btn" data-u="2080udneiv" data-d="moc.liamg" aria-live="polite"><span lang="vi">Hiện email</span><span lang="en">Show email</span></button></p>
 </div>
 
 </div>
@@ -347,6 +355,16 @@ ENDMETHOD.</pre>
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
   setLang(saved||((navigator.language||'vi').slice(0,2)==='vi'?'vi':'en'));
   d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set)})});
+
+  /* email: chỉ ghép địa chỉ khi người xem bấm, để bot đọc HTML không thấy */
+  d.querySelectorAll('.mail-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var rev=function(t){return t.split('').reverse().join('')};
+      var addr=rev(b.dataset.u)+'@'+rev(b.dataset.d);
+      var a=d.createElement('a');a.className='mail';a.href='mailto:'+addr;a.textContent=addr;
+      b.replaceWith(a);a.focus();
+    });
+  });
 
   /* thanh tiến trình cuộn */
   var bar=d.getElementById('progress'),tick=false;
