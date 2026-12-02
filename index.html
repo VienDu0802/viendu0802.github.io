@@ -71,18 +71,19 @@ h1{font:700 clamp(2.8rem,8vw,6.2rem)/.92 var(--display);white-space:nowrap;lette
 .mail{font:500 14px var(--mono);color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0}
 .cta+.cta{margin-top:14px}
 .reach{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:18px 0 0}
-.mail-btn{all:unset;cursor:pointer;font:500 14px var(--mono);color:var(--muted);border-bottom:1px dashed var(--line);padding:6px 0}
+.mail-btn{all:unset;cursor:pointer;font:500 14px var(--mono);color:var(--muted);border-bottom:1px dashed var(--line);padding:12px 0;min-height:20px}
 .mail-btn:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .mail-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* ảnh chân dung đặt đè góc terminal: người viết đoạn code bên dưới */
 .pic{grid-area:pic;justify-self:end;align-self:end;position:relative;z-index:2;margin:0 30px -62px 0;
   width:152px;height:152px;border-radius:50%;object-fit:cover;object-position:50% 26%;background:var(--bg);
   border:3px solid var(--accent);box-shadow:0 0 0 7px var(--bg),0 0 0 8px var(--line),0 26px 40px -18px rgba(10,24,48,.65);
-  transform:translate(var(--px,0),var(--py,0));transition:transform .3s ease-out}
+  animation:float 7s ease-in-out infinite}
+@keyframes float{50%{translate:0 -9px}}
 .mail:hover{color:var(--ink)}
 
 /* terminal */
-.term{grid-area:term;align-self:start;background:var(--code-bg);color:var(--code-ink);border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08);overflow:hidden;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-1.2deg);transition:transform .3s ease-out}
+.term{grid-area:term;align-self:start;background:var(--code-bg);color:var(--code-ink);border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08);overflow:hidden;transform:rotate(-1.2deg);animation:float 7s ease-in-out infinite}
 .term .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.08);font:12px var(--mono);color:var(--cmt)}
 .term .bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
 .term .bar span{margin-left:8px}
@@ -106,15 +107,6 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
   -webkit-mask-image:radial-gradient(ellipse 65% 55% at 55% 50%,#000 15%,transparent 78%);mask-image:radial-gradient(ellipse 65% 55% at 55% 50%,#000 15%,transparent 78%)}
 .deco.flow pre{margin:0;font:400 13px/1.95 var(--mono);color:var(--muted);white-space:pre;filter:blur(1.3px);animation:drift 120s linear infinite}
 @keyframes drift{to{transform:translateY(-50%)}}
-/* B3: sơ đồ tích hợp có gói dữ liệu chạy */
-.deco.net{width:520px;right:-60px;top:34px;--o:.85;color:var(--muted);
-  -webkit-mask-image:linear-gradient(to left,#000 70%,transparent);mask-image:linear-gradient(to left,#000 70%,transparent)}
-.deco.net svg{display:block;width:100%;height:auto;overflow:visible}
-.net .node{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
-.net .node.sap{stroke:var(--accent)}
-.net text{font:500 13px var(--mono);fill:currentColor}
-.net .wire{fill:none;stroke:var(--line);stroke-width:1.5}
-.net circle{fill:var(--accent)}
 .deco.orbit{width:560px;height:560px;right:-200px;top:20px;border-radius:50%;filter:blur(2px);--o:.6;
   background:repeating-radial-gradient(circle,transparent 0 50px,var(--line) 50px 52px);
   -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:radial-gradient(closest-side,#000 30%,transparent 100%)}
@@ -128,13 +120,18 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span,.chips span{font:500 12.5px var(--mono);padding:3px 9px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:var(--surface)}
 .case dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:14px 20px}
-.case dt{font:500 13px var(--mono);color:var(--accent);padding-top:4px;display:flex;align-items:center;gap:9px;align-self:start}
-.case dt::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:2px solid var(--line);transition:background .45s,border-color .45s,box-shadow .45s}
-.case dt.lit::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--glow2)}
-.js .case dd{transition:color .6s}
-.js .case dd.lit{color:var(--ink)}
+.case dt{font:500 13px var(--mono);color:var(--accent);padding-top:4px}
 .case dd{margin:0;color:var(--muted)}
 .case dd b{color:var(--ink);font-weight:500}
+
+/* hover: nền sáng nhẹ ở mục đang trỏ tới */
+:root{--hv:color-mix(in srgb,var(--accent) 7%,transparent)}
+.case,.skill,.job,.proj{transition:background-color .4s ease,box-shadow .4s ease}
+@media (hover:hover){
+  .case:hover,.proj:hover{background:var(--hv);box-shadow:-16px 0 0 var(--hv),16px 0 0 var(--hv)}
+  .skill:hover{background:var(--hv);box-shadow:16px 0 0 var(--hv)}
+  .job:hover{background:var(--hv);box-shadow:-12px 0 0 var(--hv),14px 0 0 var(--hv)}
+}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
@@ -158,7 +155,8 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
 .proj p{margin:0;color:var(--muted)}
 
 /* contact */
-.contact{position:relative;margin:84px 0 0;padding:56px 0 72px;border-top:1px solid var(--line)}
+.contact{position:relative;overflow-x:clip;margin:84px 0 0;padding:56px 0 36px;border-top:1px solid var(--line);color:var(--ink);font:inherit}
+.copy{margin:56px 0 0;font:13px var(--mono);color:var(--muted)}
 .contact h2{margin-bottom:26px}
 .links{display:flex;flex-wrap:wrap;gap:12px}
 footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
@@ -170,7 +168,6 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
   header nav a{padding:6px 0}
   .deco{scale:.62;--o:.35}
   .deco.flow{left:0;right:0;--o:.3}
-  .deco.net{position:relative;scale:1;width:100%;right:auto;top:auto;margin:-26px 0 6px;--o:.7;-webkit-mask-image:none;mask-image:none}
   .hero{grid-template-columns:1fr;grid-template-areas:"pic" "text" "term";padding:44px 0 48px;row-gap:0}
   .pic{justify-self:start;width:112px;height:112px;margin:0 0 22px;transform:none}
   .hero .term{margin-top:40px;transform:none}
@@ -180,18 +177,19 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
   .skills{grid-template-columns:1fr}
   section{padding-top:64px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.js .deco{opacity:var(--o);transform:none;transition:none}#progress{display:none}.deco.flow pre{animation:none}.pic,.term{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.js .deco{opacity:var(--o);transform:none;transition:none}#progress{display:none}.deco.flow pre{animation:none}.pic,.term{animation:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#cases"><span lang="vi">Bỏ qua điều hướng</span><span lang="en">Skip navigation</span></a>
+<a class="skip" href="#experience"><span lang="vi">Bỏ qua điều hướng</span><span lang="en">Skip navigation</span></a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">Lê Viễn Du<b>.</b></a>
     <nav aria-label="Mục lục">
-      <a href="#cases"><span lang="vi">Case study</span><span lang="en">Case studies</span></a>
-      <a href="#skills"><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></a>
       <a href="#experience"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a>
+      <a href="#skills"><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></a>
+      <a href="#cases"><span lang="vi">Case study</span><span lang="en">Case studies</span></a>
+      <a href="#projects"><span lang="vi">Dự án</span><span lang="en">Projects</span></a>
       <a href="#contact"><span lang="vi">Liên hệ</span><span lang="en">Contact</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
@@ -255,27 +253,46 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
   </div>
 </div>
 
+<section id="experience" aria-labelledby="h-experience">
+  <div class="deco orbit" aria-hidden="true"></div>
+  <p class="eyebrow"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></p>
+  <h2 id="h-experience"><span lang="vi">Nơi tôi đã làm</span><span lang="en">Where I have worked</span></h2>
+  <div class="tl">
+    <div class="job reveal">
+      <h3>NGSC · <span lang="vi">Lập trình viên SAP ABAP</span><span lang="en">SAP ABAP Developer</span></h3>
+      <p class="when"><span lang="vi">Hiện tại</span><span lang="en">Present</span> · TP. Hồ Chí Minh</p>
+      <p><span lang="vi">Phát triển và hỗ trợ hệ thống SAP S/4HANA cho các phân hệ FI, SD, MM và HCM: báo cáo mua hàng, báo cáo tự gửi qua email mỗi ngày, hạch toán chứng từ bằng BAPI, sửa Adobe Forms và xử lý dữ liệu nhân sự.</span><span lang="en">Develop and support SAP S/4HANA projects (ABAP Platform 2020) across FI, SD, MM and HCM: procurement reports, scheduled email reports, document posting with BAPI, Adobe Forms, HR data handling.</span></p>
+    </div>
+    <div class="job reveal">
+      <h3>FPT Information System · <span lang="vi">Lập trình viên SAP ABAP</span><span lang="en">SAP ABAP Developer</span></h3>
+      <p class="when">09/2024 – 11/2025 · TP. Hồ Chí Minh</p>
+      <p><span lang="vi">Tham gia 4 dự án S/4HANA và ECC: tích hợp OData, REST, RFC qua PI/PO; báo cáo ALV; enhance BAdI cho HCM; đồng bộ vật tư sang kho tự động.</span><span lang="en">4 S/4HANA and ECC projects: OData/REST/RFC integration through PI/PO, ALV reports, BAdI enhancements for HCM, material master sync to an automated warehouse.</span></p>
+    </div>
+    <div class="job reveal">
+      <h3><span lang="vi">Cử nhân Kỹ thuật Máy tính</span><span lang="en">BSc in Computer Engineering</span></h3>
+      <p class="when">2019 – 2024 · <span lang="vi">Đại học Bách khoa, ĐHQG TP.HCM</span><span lang="en">Ho Chi Minh City University of Technology, VNU-HCM</span></p>
+      <p>TOEIC 740</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="h-skills">
+  <p class="eyebrow"><span lang="vi">Kỹ năng</span><span lang="en">Skills and technology</span></p>
+  <h2 id="h-skills"><span lang="vi">Những thứ tôi dùng hằng ngày</span><span lang="en">Daily toolbox</span></h2>
+  <div class="skills">
+    <div class="skill reveal"><h3>SAP ABAP</h3><div class="chips"><span>ABAP OO</span><span>ALV · CL_SALV_TABLE</span><span>BAPI</span><span>BAdI</span><span>Enhancement</span><span>Data Dictionary</span><span>Background job</span></div></div>
+    <div class="skill reveal"><h3><span lang="vi">Tích hợp</span><span lang="en">Integration</span></h3><div class="chips"><span>OData · deep entity</span><span>REST</span><span>SOAP</span><span>RFC</span><span>IDoc</span><span>SAP PI/PO</span></div></div>
+    <div class="skill reveal"><h3><span lang="vi">Biểu mẫu và đầu ra</span><span lang="en">Forms and output</span></h3><div class="chips"><span>Adobe Forms</span><span>LiveCycle Designer</span><span>SmartForms</span><span>Excel</span><span>CL_BCS</span></div></div>
+    <div class="skill reveal"><h3><span lang="vi">ABAP nâng cao</span><span lang="en">Advanced ABAP</span></h3><div class="chips"><span>RTTI/RTTS</span><span>Dynamic SQL</span><span>ADBC · Native SQL</span><span>CTE</span><span>ST22</span><span>ST04</span></div></div>
+    <div class="skill reveal"><h3><span lang="vi">Phân hệ</span><span lang="en">Modules</span></h3><div class="chips"><span>FI · FI-AA</span><span>SD</span><span>MM/WM</span><span>HCM</span></div></div>
+    <div class="skill reveal"><h3><span lang="vi">Đang học</span><span lang="en">Learning</span></h3><div class="chips"><span>CDS Views</span><span>RAP</span><span>SAP BTP</span><span>Fiori</span></div></div>
+    <div class="skill wide reveal"><h3><span lang="vi">Công cụ</span><span lang="en">Tools</span></h3><div class="chips"><span>SAP GUI</span><span>Eclipse ADT</span><span>VS Code</span><span>Git</span><span>Postman</span><span>Jira</span><span>Claude · Cline qua MCP</span></div></div>
+  </div>
+</section>
+
 <section id="cases" aria-labelledby="h-cases">
   <p class="eyebrow">Case study</p>
   <h2 id="h-cases"><span lang="vi">Vài lỗi khó tôi đã gỡ</span><span lang="en">Problems I tracked down</span></h2>
-  <div class="deco net" aria-hidden="true">
-    <svg viewBox="0 0 520 200" focusable="false">
-      <path id="w1" class="wire" d="M128 100 H212"/>
-      <path id="w2" class="wire" d="M300 100 C344 100 346 36 390 36"/>
-      <path id="w3" class="wire" d="M300 100 H390"/>
-      <path id="w4" class="wire" d="M300 100 C344 100 346 164 390 164"/>
-      <rect class="node sap" x="18" y="78" width="110" height="44" rx="10"/><text x="73" y="105" text-anchor="middle">SAP ECC</text>
-      <rect class="node" x="212" y="78" width="88" height="44" rx="10"/><text x="256" y="105" text-anchor="middle">PI/PO</text>
-      <rect class="node" x="390" y="16" width="112" height="40" rx="10"/><text x="446" y="41" text-anchor="middle">Bank</text>
-      <rect class="node" x="390" y="80" width="112" height="40" rx="10"/><text x="446" y="105" text-anchor="middle">WMS</text>
-      <rect class="node" x="390" y="144" width="112" height="40" rx="10"/><text x="446" y="169" text-anchor="middle">REST API</text>
-      <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
-      <circle r="4"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w1"/></animateMotion></circle>
-      <circle r="4"><animateMotion dur="3.2s" begin=".4s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
-      <circle r="4"><animateMotion dur="2.8s" begin="1s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
-      <circle r="4"><animateMotion dur="3.4s" begin="1.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w4"/></animateMotion></circle>
-    </svg>
-  </div>
 
   <article class="case reveal">
     <div>
@@ -330,43 +347,6 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
   </article>
 </section>
 
-<section id="skills" aria-labelledby="h-skills">
-  <p class="eyebrow"><span lang="vi">Kỹ năng</span><span lang="en">Skills and technology</span></p>
-  <h2 id="h-skills"><span lang="vi">Những thứ tôi dùng hằng ngày</span><span lang="en">Daily toolbox</span></h2>
-  <div class="skills">
-    <div class="skill reveal"><h3>SAP ABAP</h3><div class="chips"><span>ABAP OO</span><span>ALV · CL_SALV_TABLE</span><span>BAPI</span><span>BAdI</span><span>Enhancement</span><span>Data Dictionary</span><span>Background job</span></div></div>
-    <div class="skill reveal"><h3><span lang="vi">Tích hợp</span><span lang="en">Integration</span></h3><div class="chips"><span>OData · deep entity</span><span>REST</span><span>SOAP</span><span>RFC</span><span>IDoc</span><span>SAP PI/PO</span></div></div>
-    <div class="skill reveal"><h3><span lang="vi">Biểu mẫu và đầu ra</span><span lang="en">Forms and output</span></h3><div class="chips"><span>Adobe Forms</span><span>LiveCycle Designer</span><span>SmartForms</span><span>Excel</span><span>CL_BCS</span></div></div>
-    <div class="skill reveal"><h3><span lang="vi">ABAP nâng cao</span><span lang="en">Advanced ABAP</span></h3><div class="chips"><span>RTTI/RTTS</span><span>Dynamic SQL</span><span>ADBC · Native SQL</span><span>CTE</span><span>ST22</span><span>ST04</span></div></div>
-    <div class="skill reveal"><h3><span lang="vi">Phân hệ</span><span lang="en">Modules</span></h3><div class="chips"><span>FI · FI-AA</span><span>SD</span><span>MM/WM</span><span>HCM</span></div></div>
-    <div class="skill reveal"><h3><span lang="vi">Đang học</span><span lang="en">Learning</span></h3><div class="chips"><span>CDS Views</span><span>RAP</span><span>SAP BTP</span><span>Fiori</span></div></div>
-    <div class="skill wide reveal"><h3><span lang="vi">Công cụ</span><span lang="en">Tools</span></h3><div class="chips"><span>SAP GUI</span><span>Eclipse ADT</span><span>VS Code</span><span>Git</span><span>Postman</span><span>Jira</span><span>Claude · Cline qua MCP</span></div></div>
-  </div>
-</section>
-
-<section id="experience" aria-labelledby="h-experience">
-  <div class="deco orbit" aria-hidden="true"></div>
-  <p class="eyebrow"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></p>
-  <h2 id="h-experience"><span lang="vi">Nơi tôi đã làm</span><span lang="en">Where I have worked</span></h2>
-  <div class="tl">
-    <div class="job reveal">
-      <h3>NGSC · <span lang="vi">Lập trình viên SAP ABAP</span><span lang="en">SAP ABAP Developer</span></h3>
-      <p class="when"><span lang="vi">Hiện tại</span><span lang="en">Present</span> · TP. Hồ Chí Minh</p>
-      <p><span lang="vi">Phát triển và hỗ trợ hệ thống SAP S/4HANA cho các phân hệ FI, SD, MM và HCM: báo cáo mua hàng, báo cáo tự gửi qua email mỗi ngày, hạch toán chứng từ bằng BAPI, sửa Adobe Forms và xử lý dữ liệu nhân sự.</span><span lang="en">Develop and support SAP S/4HANA projects (ABAP Platform 2020) across FI, SD, MM and HCM: procurement reports, scheduled email reports, document posting with BAPI, Adobe Forms, HR data handling.</span></p>
-    </div>
-    <div class="job reveal">
-      <h3>FPT Information System · <span lang="vi">Lập trình viên SAP ABAP</span><span lang="en">SAP ABAP Developer</span></h3>
-      <p class="when">09/2024 – 11/2025 · TP. Hồ Chí Minh</p>
-      <p><span lang="vi">Tham gia 4 dự án S/4HANA và ECC: tích hợp OData, REST, RFC qua PI/PO; báo cáo ALV; enhance BAdI cho HCM; đồng bộ vật tư sang kho tự động.</span><span lang="en">4 S/4HANA and ECC projects: OData/REST/RFC integration through PI/PO, ALV reports, BAdI enhancements for HCM, material master sync to an automated warehouse.</span></p>
-    </div>
-    <div class="job reveal">
-      <h3><span lang="vi">Cử nhân Kỹ thuật Máy tính</span><span lang="en">BSc in Computer Engineering</span></h3>
-      <p class="when">2019 – 2024 · <span lang="vi">Đại học Bách khoa, ĐHQG TP.HCM</span><span lang="en">Ho Chi Minh City University of Technology, VNU-HCM</span></p>
-      <p>TOEIC 740</p>
-    </div>
-  </div>
-</section>
-
 <section id="projects" aria-labelledby="h-projects">
   <div class="deco glow" aria-hidden="true"></div>
   <p class="eyebrow"><span lang="vi">Dự án cá nhân</span><span lang="en">Side projects</span></p>
@@ -376,7 +356,9 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
   <div class="proj reveal"><h3><span lang="vi">ABAP có AI hỗ trợ</span><span lang="en">AI-assisted ABAP</span></h3><p><span lang="vi">Cài MCP server để VS Code (Cline) và Claude Desktop làm việc trực tiếp với hệ thống DEV.</span><span lang="en">An MCP server that connects the DEV system to VS Code (Cline) and Claude Desktop.</span></p></div>
 </section>
 
-<div class="contact" id="contact" role="region" aria-labelledby="h-contact">
+</div>
+</main>
+<footer class="contact" id="contact" aria-labelledby="h-contact"><div class="wrap">
   <div class="deco glow big" aria-hidden="true"></div>
   <p class="eyebrow"><span lang="vi">Liên hệ</span><span lang="en">Contact</span></p>
   <h2 id="h-contact"><span lang="vi">Cần người làm ABAP? Nhắn tôi.</span><span lang="en">Need an ABAP developer? Get in touch.</span></h2>
@@ -385,11 +367,8 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
     <a class="btn ghost" href="https://github.com/VienDu0802" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> <span lang="vi">(mở tab mới)</span><span lang="en">(opens in new tab)</span></span></a>
   </div>
   <p class="reach"><button type="button" class="mail-btn" data-u="2080udneiv" data-d="moc.liamg" aria-live="polite"><span lang="vi">Hiện email</span><span lang="en">Show email</span></button></p>
-</div>
-
-</div>
-</main>
-<footer><div class="wrap">© 2026 Lê Viễn Du</div></footer>
+  <p class="copy">© 2026 Lê Viễn Du</p>
+</div></footer>
 
 <script>
 (function(){
@@ -416,28 +395,6 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
 
   /* B1: nhân đôi đoạn code để vòng trôi liền mạch */
   var flow=d.querySelector('.deco.flow pre');if(flow)flow.textContent+='\n'+flow.textContent;
-
-  /* B3: dừng gói dữ liệu khi người xem chọn giảm chuyển động */
-  var net=d.querySelector('.deco.net svg');if(net&&reduce&&net.pauseAnimations)net.pauseAnimations();
-
-  /* D4: terminal nghiêng theo chuột, ảnh trượt nhiều hơn để có chiều sâu */
-  var hero=d.querySelector('.hero');
-  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)').matches){
-    var term=d.querySelector('.term'),pic=d.querySelector('.pic');
-    hero.addEventListener('pointermove',function(e){
-      var r=term.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;
-      x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));
-      term.style.setProperty('--ry',(x*12)+'deg');term.style.setProperty('--rx',(-y*10)+'deg');
-      pic.style.setProperty('--px',(x*22)+'px');pic.style.setProperty('--py',(y*16)+'px');
-    });
-    hero.addEventListener('pointerleave',function(){['--rx','--ry'].forEach(function(v){term.style.removeProperty(v)});['--px','--py'].forEach(function(v){pic.style.removeProperty(v)})});
-  }
-
-  /* D3: từng bước trong case study sáng lên khi cuộn tới */
-  var steps=d.querySelectorAll('.case dd');
-  function lit(dd){dd.classList.add('lit');if(dd.previousElementSibling)dd.previousElementSibling.classList.add('lit')}
-  if(!('IntersectionObserver' in window)||reduce){steps.forEach(lit)}
-  else{var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){lit(e.target);so.unobserve(e.target)}})},{rootMargin:'0px 0px -38% 0px'});steps.forEach(function(e){so.observe(e)})}
 
   /* thanh tiến trình cuộn */
   var bar=d.getElementById('progress'),tick=false;
