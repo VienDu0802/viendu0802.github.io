@@ -137,15 +137,15 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
   .job:hover{background:var(--hv);box-shadow:-12px 0 0 var(--hv),14px 0 0 var(--hv)}
 }
 
-/* menu bên trái: đường thẳng đứng nối các node, xoay như bánh xe khi cuộn: mục đang xem ở giữa, các mục xa lệch cung, nhỏ và mờ dần */
+/* menu bên trái: đường cong nối các node, xoay như bánh xe khi cuộn: mục đang xem ở giữa, hai đầu cong ra, nhỏ và mờ dần */
 .spy{display:none}
 @media (min-width:1600px){
   .spy{display:block;position:fixed;left:max(44px,calc((100vw - 1240px)/2 - 120px));top:50%;width:170px;height:280px;translate:0 -50%;z-index:5;opacity:0;pointer-events:none;transition:opacity .5s}
   .spy.show{opacity:1;pointer-events:auto}
-  .spy::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+  .spy svg{position:absolute;left:10px;top:50%;margin-top:-100px;width:60px;height:200px;overflow:visible;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent)}
+  .spy svg path{fill:none;stroke:color-mix(in srgb,var(--muted) 55%,transparent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .spy a{position:absolute;left:0;top:50%;margin-top:-20px;height:40px;display:flex;align-items:center;gap:14px;white-space:nowrap;transform-origin:10px 50%;will-change:transform;text-decoration:none;color:var(--muted);font:600 15px var(--display);opacity:var(--o,1);transition:color .3s}
   .spy a:hover,.spy a:focus-visible{opacity:1;color:var(--ink)}
-  .spy a>span{display:block;will-change:transform}
   .spy a i{position:relative;flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);background:var(--bg);transition:background .35s,border-color .35s,box-shadow .35s}
   .spy a i::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:8px;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;rotate:45deg;scale:0;transition:scale .3s}
   .spy a.done i{background:var(--accent);border-color:var(--accent)}
@@ -253,6 +253,7 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
 </header>
 
 <nav class="spy" aria-label="Mục lục">
+  <svg viewBox="0 0 60 200" aria-hidden="true" focusable="false"><path d="M37.2 4.9 L35.0 5.8 L32.7 6.9 L30.6 8.2 L28.4 9.8 L26.3 11.6 L24.3 13.7 L22.3 16.0 L20.3 18.6 L18.4 21.4 L16.6 24.4 L14.9 27.5 L13.2 30.9 L11.6 34.5 L10.1 38.3 L8.7 42.2 L7.4 46.3 L6.2 50.6 L5.1 54.9 L4.0 59.4 L3.1 64.0 L2.4 68.7 L1.7 73.5 L1.1 78.4 L0.7 83.3 L0.3 88.3 L0.1 93.3 L0.0 98.3 L0.0 103.4 L0.2 108.4 L0.4 113.4 L0.8 118.3 L1.3 123.2 L1.9 128.1 L2.6 132.8 L3.4 137.5 L4.4 142.1 L5.4 146.5 L6.6 150.9 L7.8 155.1 L9.2 159.1 L10.6 163.0 L12.1 166.7 L13.7 170.2 L15.4 173.5 L17.2 176.7 L19.0 179.6 L21.0 182.3 L22.9 184.8 L24.9 187.0 L27.0 189.0 L29.1 190.8 L31.3 192.3 L33.5 193.5 L35.7 194.5"/></svg>
   <a href="#experience"><i aria-hidden="true"></i><span><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></span></a>
   <a href="#skills"><i aria-hidden="true"></i><span><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></span></a>
   <a href="#cases"><i aria-hidden="true"></i><span><span lang="vi">Case study</span><span lang="en">Case studies</span></span></a>
@@ -532,10 +533,9 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
     var cur=Math.floor(t+.02),near=Math.round(t);
     spy.forEach(function(a,i){
       var ad=Math.abs(i-Math.max(0,t));
-      var dd=Math.max(-2.4,Math.min(2.4,i-Math.max(0,t))),th=dd*34*Math.PI/180,R=96,lab=a.lastElementChild;
+      var dd=Math.max(-2.4,Math.min(2.4,i-Math.max(0,t))),th=dd*34*Math.PI/180,R=96;
       a.style.setProperty('--o',Math.max(.1,1-ad*.5).toFixed(2));
-      a.style.transform='translateY('+(reduce?dd*52:R*Math.sin(th)).toFixed(1)+'px) scale('+(1-Math.min(ad,2)*.09).toFixed(3)+')';
-      lab.style.transform=reduce?'':'translateX('+(R*(1-Math.cos(th))*.45).toFixed(1)+'px)';
+      a.style.transform='translate('+(reduce?0:R*(1-Math.cos(th))*.45).toFixed(1)+'px,'+(reduce?dd*52:R*Math.sin(th)).toFixed(1)+'px) scale('+(1-Math.min(ad,2)*.09).toFixed(3)+')';
       a.classList.toggle('done',i<=cur);a.classList.toggle('on',i===near);
       if(i===near)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     });
