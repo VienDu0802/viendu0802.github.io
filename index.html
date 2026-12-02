@@ -96,6 +96,7 @@ section{padding:84px 0 12px;position:relative}
 h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;margin:0 0 44px;max-width:18ch}
 .reveal{opacity:1}
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.top{transform:translateY(-14px)}
 .js .reveal.in{opacity:1;transform:none}
 
 /* thành phần mờ phía sau nền, hiện từ từ */
@@ -125,12 +126,29 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
 .case dd b{color:var(--ink);font-weight:500}
 
 /* hover: nền sáng nhẹ ở mục đang trỏ tới */
-:root{--hv:color-mix(in srgb,var(--accent) 7%,transparent)}
+:root{--hv:color-mix(in srgb,var(--accent) 15%,transparent)}
 .case,.skill,.job,.proj{transition:background-color .4s ease,box-shadow .4s ease}
+.case dd,.proj p,.job p{transition:color .4s ease}
 @media (hover:hover){
+  .case:hover dd,.proj:hover p,.job:hover p{color:var(--ink)}
   .case:hover,.proj:hover{background:var(--hv);box-shadow:-16px 0 0 var(--hv),16px 0 0 var(--hv)}
   .skill:hover{background:var(--hv);box-shadow:16px 0 0 var(--hv)}
   .job:hover{background:var(--hv);box-shadow:-12px 0 0 var(--hv),14px 0 0 var(--hv)}
+}
+
+/* hai bên màn hình rộng: gutter số dòng chạy chậm (trái), thanh vị trí (phải) */
+.gutter,.spy{display:none}
+@media (min-width:1360px){
+  .gutter{display:block;position:fixed;left:max(14px,calc((100vw - 1080px)/2 - 120px));top:0;bottom:0;width:70px;z-index:0;pointer-events:none;overflow:hidden;
+    font:400 12px/2.4 var(--mono);color:var(--muted);opacity:.5;
+    -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+  .gutter div{white-space:pre;text-align:right;padding-right:14px;border-right:1px solid var(--line);will-change:transform}
+  .spy{display:flex;flex-direction:column;position:fixed;right:max(14px,calc((100vw - 1080px)/2 - 150px));top:50%;translate:0 -50%;z-index:5}
+  .spy a{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:7px 0;font:500 12px var(--mono);color:var(--muted);text-decoration:none;opacity:.55;transition:opacity .3s,color .3s}
+  .spy a i{width:9px;height:9px;border-radius:50%;border:2px solid var(--line);transition:background .3s,border-color .3s,box-shadow .3s}
+  .spy a:hover{opacity:1}
+  .spy a.on{opacity:1;color:var(--ink)}
+  .spy a.on i{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--glow2)}
 }
 
 /* skills */
@@ -200,6 +218,14 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
   <div id="progress" aria-hidden="true"></div>
 </header>
 
+<div class="gutter" aria-hidden="true"><div id="lines"></div></div>
+<nav class="spy" aria-hidden="true">
+  <a href="#experience" tabindex="-1"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span><i></i></a>
+  <a href="#skills" tabindex="-1"><span lang="vi">Kỹ năng</span><span lang="en">Skills</span><i></i></a>
+  <a href="#cases" tabindex="-1"><span lang="vi">Case study</span><span lang="en">Case studies</span><i></i></a>
+  <a href="#projects" tabindex="-1"><span lang="vi">Dự án</span><span lang="en">Projects</span><i></i></a>
+  <a href="#contact" tabindex="-1"><span lang="vi">Liên hệ</span><span lang="en">Contact</span><i></i></a>
+</nav>
 <main id="top">
 <div class="wrap">
 
@@ -398,13 +424,24 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
 
   /* thanh tiến trình cuộn */
   var bar=d.getElementById('progress'),tick=false;
-  function prog(){var h=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';tick=false}
+  var gl=d.getElementById('lines'),spy=d.querySelectorAll('.spy a');
+  if(gl){var n=[];for(var i=1;i<=220;i++)n.push(('00'+i).slice(-3));gl.textContent=n.join('\n')}
+  function prog(){var h=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';
+    if(gl&&!reduce)gl.style.transform='translateY('+(-scrollY*.35)+'px)';
+    if(h>0&&scrollY>=h-4)setSpy('contact');
+    else if(scrollY<(d.getElementById('experience').offsetTop-innerHeight*.5))setSpy('');
+    tick=false}
+  function setSpy(id){spy.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)})}
+  if('IntersectionObserver' in window&&spy.length){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setSpy(e.target.id)})},{rootMargin:'-45% 0px -50% 0px'});
+    ['experience','skills','cases','projects','contact'].forEach(function(id){var el=d.getElementById(id);if(el)so.observe(el)});
+  }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});prog();
 
-  /* hiện dần khi cuộn */
+  /* hiện dần khi cuộn: chạy lại mỗi lần mục vào khung nhìn, cả khi cuộn lên */
   var els=d.querySelectorAll('.reveal,.deco');
   if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')})}
-  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});els.forEach(function(e){io.observe(e)})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target;if(e.isIntersecting){t.classList.add('in')}else{t.classList.remove('in');t.classList.toggle('top',e.boundingClientRect.top<0)}})},{threshold:.1});els.forEach(function(e){io.observe(e)})}
 
   /* terminal: gõ chữ một lần, code mẫu tự viết */
   var lines=[
@@ -424,17 +461,26 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
   function full(){pre.innerHTML=lines.map(function(l){return l.map(function(t){return '<span class="'+t[0]+'">'+esc(t[1])+'</span>'}).join('')}).join('\n')}
   if(reduce){full()}
   else{
-    var li=0,ti=0,ci=0,out='';
-    (function step(){
-      if(li>=lines.length)return;
-      var tok=lines[li][ti];
-      if(!tok){out+='\n';li++;ti=0;ci=0;return setTimeout(step,90)}
-      ci++;
-      var done=out+'<span class="'+tok[0]+'">'+esc(tok[1].slice(0,ci))+'</span>';
-      pre.innerHTML=done;
-      if(ci>=tok[1].length){out+='<span class="'+tok[0]+'">'+esc(tok[1])+'</span>';ti++;ci=0}
-      setTimeout(step,22);
-    })();
+    var run=0;
+    function typeIt(){
+      var id=++run,li=0,ti=0,ci=0,out='';pre.innerHTML='';
+      (function step(){
+        if(id!==run||li>=lines.length)return;
+        var tok=lines[li][ti];
+        if(!tok){out+='\n';li++;ti=0;ci=0;return setTimeout(step,90)}
+        ci++;
+        pre.innerHTML=out+'<span class="'+tok[0]+'">'+esc(tok[1].slice(0,ci))+'</span>';
+        if(ci>=tok[1].length){out+='<span class="'+tok[0]+'">'+esc(tok[1])+'</span>';ti++;ci=0}
+        setTimeout(step,22);
+      })();
+    }
+    typeIt();
+    if('IntersectionObserver' in window){
+      var away=false;
+      new IntersectionObserver(function(es){es.forEach(function(e){
+        if(!e.isIntersecting){away=true}else if(away){away=false;typeIt()}
+      })},{threshold:0}).observe(pre.parentNode);
+    }
   }
 })();
 </script>
