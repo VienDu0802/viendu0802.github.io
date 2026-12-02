@@ -137,14 +137,15 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
   .job:hover{background:var(--hv);box-shadow:-12px 0 0 var(--hv),14px 0 0 var(--hv)}
 }
 
-/* menu bên trái: một đường thẳng đứng nối các node, mục đang xem sáng, các mục xa mờ dần khi cuộn */
+/* menu bên trái: đường thẳng đứng nối các node, xoay như bánh xe khi cuộn: mục đang xem ở giữa, các mục xa lệch cung, nhỏ và mờ dần */
 .spy{display:none}
 @media (min-width:1600px){
-  .spy{display:flex;flex-direction:column;position:fixed;left:max(44px,calc((100vw - 1240px)/2 - 120px));top:50%;translate:0 -50%;z-index:5;opacity:0;pointer-events:none;transition:opacity .5s}
+  .spy{display:block;position:fixed;left:max(44px,calc((100vw - 1240px)/2 - 120px));top:50%;width:170px;height:280px;translate:0 -50%;z-index:5;opacity:0;pointer-events:none;transition:opacity .5s}
   .spy.show{opacity:1;pointer-events:auto}
-  .spy::before{content:"";position:absolute;left:9px;top:26px;bottom:26px;width:2px;background:var(--line);border-radius:2px}
-  .spy a{position:relative;display:flex;align-items:center;gap:14px;height:52px;white-space:nowrap;text-decoration:none;color:var(--muted);font:600 15px var(--display);opacity:var(--o,1);transition:opacity .35s,color .3s}
+  .spy::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+  .spy a{position:absolute;left:0;top:50%;margin-top:-20px;height:40px;display:flex;align-items:center;gap:14px;white-space:nowrap;transform-origin:10px 50%;will-change:transform;text-decoration:none;color:var(--muted);font:600 15px var(--display);opacity:var(--o,1);transition:color .3s}
   .spy a:hover,.spy a:focus-visible{opacity:1;color:var(--ink)}
+  .spy a>span{display:block;will-change:transform}
   .spy a i{position:relative;flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);background:var(--bg);transition:background .35s,border-color .35s,box-shadow .35s}
   .spy a i::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:8px;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;rotate:45deg;scale:0;transition:scale .3s}
   .spy a.done i{background:var(--accent);border-color:var(--accent)}
@@ -531,7 +532,10 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
     var cur=Math.floor(t+.02),near=Math.round(t);
     spy.forEach(function(a,i){
       var ad=Math.abs(i-Math.max(0,t));
-      a.style.setProperty('--o',Math.max(.15,1-ad*.5).toFixed(2));
+      var dd=Math.max(-2.4,Math.min(2.4,i-Math.max(0,t))),th=dd*34*Math.PI/180,R=96,lab=a.lastElementChild;
+      a.style.setProperty('--o',Math.max(.1,1-ad*.5).toFixed(2));
+      a.style.transform='translateY('+(reduce?dd*52:R*Math.sin(th)).toFixed(1)+'px) scale('+(1-Math.min(ad,2)*.09).toFixed(3)+')';
+      lab.style.transform=reduce?'':'translateX('+(R*(1-Math.cos(th))*.45).toFixed(1)+'px)';
       a.classList.toggle('done',i<=cur);a.classList.toggle('on',i===near);
       if(i===near)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     });
