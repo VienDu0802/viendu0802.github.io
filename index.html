@@ -136,20 +136,30 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
   .job:hover{background:var(--hv);box-shadow:-12px 0 0 var(--hv),14px 0 0 var(--hv)}
 }
 
-/* hai bên màn hình rộng: gutter số dòng chạy chậm (trái), thanh vị trí (phải) */
-.gutter,.spy{display:none}
-@media (min-width:1360px){
-  .gutter{display:block;position:fixed;left:max(14px,calc((100vw - 1080px)/2 - 120px));top:0;bottom:0;width:70px;z-index:0;pointer-events:none;overflow:hidden;
-    font:400 12px/2.4 var(--mono);color:var(--muted);opacity:.5;
-    -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
-  .gutter div{white-space:pre;text-align:right;padding-right:14px;border-right:1px solid var(--line);will-change:transform}
-  .spy{display:flex;flex-direction:column;position:fixed;right:max(14px,calc((100vw - 1080px)/2 - 150px));top:50%;translate:0 -50%;z-index:5}
-  .spy a{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:7px 0;font:500 12px var(--mono);color:var(--muted);text-decoration:none;opacity:.55;transition:opacity .3s,color .3s}
-  .spy a i{width:9px;height:9px;border-radius:50%;border:2px solid var(--line);transition:background .3s,border-color .3s,box-shadow .3s}
-  .spy a:hover{opacity:1}
-  .spy a.on{opacity:1;color:var(--ink)}
-  .spy a.on i{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--glow2)}
+/* màn hình rộng: menu dọc bên trái thay cho menu đầu trang */
+.spy{display:none}
+@media (min-width:1400px){
+  header nav{display:none}
+  .spy{display:flex;flex-direction:column;gap:4px;position:fixed;left:max(20px,calc((100vw - 1080px)/2 - 190px));top:50%;translate:0 -50%;z-index:5}
+  .spy a{display:flex;align-items:center;gap:14px;padding:9px 0;font:600 16px var(--display);color:var(--muted);text-decoration:none;transition:color .3s}
+  .spy a i{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted);flex:none;transition:background .3s,border-color .3s,box-shadow .3s,scale .3s}
+  .spy a:hover{color:var(--ink)}
+  .spy a:hover i{border-color:var(--ink)}
+  .spy a.on{color:var(--ink)}
+  .spy a.on i{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--glow2);scale:1.15}
 }
+
+/* sơ đồ luồng dữ liệu trong case study PI/PO */
+.flowfig{grid-column:2;margin:14px 0 0;color:var(--muted)}
+.flowfig svg{display:block;width:100%;max-width:520px;height:auto;overflow:visible}
+.flowfig .node{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.flowfig .node.sap{stroke:var(--accent)}
+.flowfig text{font:500 13px var(--mono);fill:currentColor}
+.flowfig .wire{fill:none;stroke:var(--line);stroke-width:1.5}
+.flowfig circle{fill:var(--accent)}
+.flowfig figcaption{margin-top:8px;font:12px var(--mono)}
+@media (max-width:860px){.flowfig{grid-column:1}}
+@media (prefers-reduced-motion:reduce){.flowfig circle{display:none}}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
@@ -218,13 +228,12 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
   <div id="progress" aria-hidden="true"></div>
 </header>
 
-<div class="gutter" aria-hidden="true"><div id="lines"></div></div>
-<nav class="spy" aria-hidden="true">
-  <a href="#experience" tabindex="-1"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span><i></i></a>
-  <a href="#skills" tabindex="-1"><span lang="vi">Kỹ năng</span><span lang="en">Skills</span><i></i></a>
-  <a href="#cases" tabindex="-1"><span lang="vi">Case study</span><span lang="en">Case studies</span><i></i></a>
-  <a href="#projects" tabindex="-1"><span lang="vi">Dự án</span><span lang="en">Projects</span><i></i></a>
-  <a href="#contact" tabindex="-1"><span lang="vi">Liên hệ</span><span lang="en">Contact</span><i></i></a>
+<nav class="spy" aria-label="Mục lục">
+  <a href="#experience"><i></i><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a>
+  <a href="#skills"><i></i><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></a>
+  <a href="#cases"><i></i><span lang="vi">Case study</span><span lang="en">Case studies</span></a>
+  <a href="#projects"><i></i><span lang="vi">Dự án</span><span lang="en">Projects</span></a>
+  <a href="#contact"><i></i><span lang="vi">Liên hệ</span><span lang="en">Contact</span></a>
 </nav>
 <main id="top">
 <div class="wrap">
@@ -357,6 +366,24 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
       <dt><span lang="vi">Cách làm</span><span lang="en">Approach</span></dt>
       <dd><span lang="vi">Viết OData service dạng deep entity, thêm một lớp ABAP lo việc kiểm tra và mapping dữ liệu, rồi cấu hình RFC destination và communication channel. Khi có lỗi thì dò bằng Postman và PI/PO Message Monitoring.</span><span lang="en">Built an OData service with deep entity and an ABAP layer for validation and mapping, configured the RFC destination and communication channel, and debugged with Postman and PI/PO Message Monitoring.</span></dd>
     </dl>
+    <figure class="flowfig" aria-label="Sơ đồ luồng dữ liệu SAP và PI/PO (tạm)">
+      <svg viewBox="0 0 520 200" focusable="false" role="img" aria-label="SAP nối với PI/PO, PI/PO nối với ba hệ thống ngoài">
+        <path id="w1" class="wire" d="M128 100 H212"/>
+        <path id="w2" class="wire" d="M300 100 C344 100 346 36 390 36"/>
+        <path id="w3" class="wire" d="M300 100 H390"/>
+        <path id="w4" class="wire" d="M300 100 C344 100 346 164 390 164"/>
+        <rect class="node sap" x="18" y="78" width="110" height="44" rx="10"/><text x="73" y="105" text-anchor="middle">SAP ECC</text>
+        <rect class="node" x="212" y="78" width="88" height="44" rx="10"/><text x="256" y="105" text-anchor="middle">PI/PO</text>
+        <rect class="node" x="390" y="16" width="112" height="40" rx="10"/><text x="446" y="41" text-anchor="middle">Hệ thống A</text>
+        <rect class="node" x="390" y="80" width="112" height="40" rx="10"/><text x="446" y="105" text-anchor="middle">Hệ thống B</text>
+        <rect class="node" x="390" y="144" width="112" height="40" rx="10"/><text x="446" y="169" text-anchor="middle">Hệ thống C</text>
+        <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="3.2s" begin=".4s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="2.8s" begin="1s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="3.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+      </svg>
+      <figcaption><span lang="vi">Sơ đồ tạm, sẽ cập nhật đúng luồng thật.</span><span lang="en">Placeholder diagram, to be updated with the real flow.</span></figcaption>
+    </figure>
   </article>
 
   <article class="case reveal">
@@ -424,10 +451,8 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
 
   /* thanh tiến trình cuộn */
   var bar=d.getElementById('progress'),tick=false;
-  var gl=d.getElementById('lines'),spy=d.querySelectorAll('.spy a');
-  if(gl){var n=[];for(var i=1;i<=220;i++)n.push(('00'+i).slice(-3));gl.textContent=n.join('\n')}
+  var spy=d.querySelectorAll('.spy a');
   function prog(){var h=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';
-    if(gl&&!reduce)gl.style.transform='translateY('+(-scrollY*.35)+'px)';
     if(h>0&&scrollY>=h-4)setSpy('contact');
     else if(scrollY<(d.getElementById('experience').offsetTop-innerHeight*.5))setSpy('');
     tick=false}
