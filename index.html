@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Lê Viễn Du · SAP ABAP Developer</title>
+<title>Le Vien Du · SAP ABAP Developer</title>
 <meta name="description" content="SAP ABAP Developer: RICEFW trên S/4HANA và ECC, tích hợp OData/REST/RFC/PI-PO, báo cáo ALV, điều tra lỗi dữ liệu production.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,7 +174,7 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
 
 /* sơ đồ luồng dữ liệu trong case study PI/PO */
 .flowfig{grid-column:2;margin:14px 0 0;color:var(--muted)}
-.flowfig svg{display:block;width:100%;max-width:520px;height:auto;overflow:visible}
+.flowfig svg{display:block;width:100%;max-width:580px;height:auto;overflow:visible}
 .flowfig .node{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
 .flowfig .node.sap{stroke:var(--accent)}
 .flowfig text{font:500 13px var(--mono);fill:currentColor}
@@ -235,7 +235,7 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
 <a class="skip" href="#experience"><span lang="vi">Bỏ qua điều hướng</span><span lang="en">Skip navigation</span></a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Lê Viễn Du<b>.</b></a>
+    <a class="brand" href="#top"><span lang="vi">Lê Viễn Du</span><span lang="en">Le Vien Du</span><b>.</b></a>
     <nav aria-label="Mục lục">
       <a href="#experience"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a>
       <a href="#skills"><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></a>
@@ -291,10 +291,10 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
   TABLES    accountgl      = lt_gl
             return         = lt_return.
 </pre></div>
-  <img class="pic" src="avatar.jpg" width="152" height="152" alt="Ảnh chân dung Lê Viễn Du" fetchpriority="high">
+  <img class="pic" src="avatar.jpg" width="152" height="152" alt="Portrait of Le Vien Du" fetchpriority="high">
   <div class="txt">
     <p class="role"><span lang="vi">Lập trình viên SAP ABAP · TP. Hồ Chí Minh</span><span lang="en">SAP ABAP Developer · Ho Chi Minh City</span></p>
-    <h1>Lê Viễn Du</h1>
+    <h1><span lang="vi">Lê Viễn Du</span><span lang="en">Le Vien Du</span></h1>
     <p class="lede">
       <span lang="vi">Tôi làm SAP ABAP hơn 2 năm, chủ yếu là RICEFW trên S/4HANA và ECC cho các doanh nghiệp bán lẻ và sản xuất. Việc tôi làm nhiều nhất là nối SAP với các hệ thống khác, viết báo cáo ALV cho những truy vấn phức tạp, và lần ra nguyên nhân khi số liệu trên production bị lệch.</span>
       <span lang="en">Over 2 years building RICEFW on S/4HANA and ECC for retail and manufacturing clients. Strong in system integration, ALV reports with complex SQL, and tracing data issues in production.</span>
@@ -393,16 +393,16 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
       <dd><span lang="vi">Viết OData service dạng deep entity, thêm một lớp ABAP lo việc kiểm tra và mapping dữ liệu, rồi cấu hình RFC destination và communication channel. Khi có lỗi thì dò bằng Postman và PI/PO Message Monitoring.</span><span lang="en">Built an OData service with deep entity and an ABAP layer for validation and mapping, configured the RFC destination and communication channel, and debugged with Postman and PI/PO Message Monitoring.</span></dd>
     </dl>
     <figure class="flowfig" aria-label="Sơ đồ luồng dữ liệu SAP và PI/PO (tạm)">
-      <svg viewBox="0 0 520 200" focusable="false" role="img" aria-label="SAP nối với PI/PO, PI/PO nối với ba hệ thống ngoài">
+      <svg viewBox="0 0 580 200" focusable="false" role="img" aria-label="SAP nối với PI/PO, PI/PO nối với ba hệ thống ngoài">
         <path id="w1" class="wire" d="M128 100 H212"/>
-        <path id="w2" class="wire" d="M300 100 C344 100 346 36 390 36"/>
-        <path id="w3" class="wire" d="M300 100 H390"/>
-        <path id="w4" class="wire" d="M300 100 C344 100 346 164 390 164"/>
+        <path id="w2" class="wire" d="M300 100 C350 100 356 36 410 36"/>
+        <path id="w3" class="wire" d="M300 100 H410"/>
+        <path id="w4" class="wire" d="M300 100 C350 100 356 164 410 164"/>
         <rect class="node sap" x="18" y="78" width="110" height="44" rx="10"/><text x="73" y="105" text-anchor="middle">SAP H4HANA</text>
         <rect class="node" x="212" y="78" width="88" height="44" rx="10"/><text x="256" y="105" text-anchor="middle">PI/PO</text>
-        <rect class="node" x="390" y="16" width="112" height="40" rx="10"/><text x="446" y="41" text-anchor="middle">Hệ thống EOFFICE</text>
-        <rect class="node" x="390" y="80" width="112" height="40" rx="10"/><text x="446" y="105" text-anchor="middle">Hệ thống EINVOICE</text>
-        <rect class="node" x="390" y="144" width="112" height="40" rx="10"/><text x="446" y="169" text-anchor="middle">Hệ thống MAXIMO</text>
+        <rect class="node" x="410" y="16" width="152" height="40" rx="10"/><text x="486" y="41" text-anchor="middle">Hệ thống EOFFICE</text>
+        <rect class="node" x="410" y="80" width="152" height="40" rx="10"/><text x="486" y="105" text-anchor="middle">Hệ thống EINVOICE</text>
+        <rect class="node" x="410" y="144" width="152" height="40" rx="10"/><text x="486" y="169" text-anchor="middle">Hệ thống MAXIMO</text>
         <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
         <circle r="4"><animateMotion dur="3.2s" begin=".4s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
         <circle r="4"><animateMotion dur="2.8s" begin="1s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
@@ -464,7 +464,7 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
     <a class="btn ghost" href="https://github.com/VienDu0802" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> <span lang="vi">(mở tab mới)</span><span lang="en">(opens in new tab)</span></span></a>
   </div>
   <p class="reach"><button type="button" class="mail-btn" data-u="2080udneiv" data-d="moc.liamg" aria-live="polite"><span lang="vi">Hiện email</span><span lang="en">Show email</span></button></p>
-  <p class="copy">© 2026 Lê Viễn Du</p>
+  <p class="copy">© 2026 <span lang="vi">Lê Viễn Du</span><span lang="en">Le Vien Du</span></p>
 </div></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><p id="toast-t" style="margin:0"></p><button type="button" id="toast-x" aria-label="Close">×</button></div>
@@ -476,8 +476,9 @@ CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
   /* ngôn ngữ: mặc định tiếng Anh, nhớ lựa chọn của người xem */
   function setLang(l){root.setAttribute('data-lang',l);root.lang=l;
     d.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});
-    try{localStorage.setItem('lang2',l)}catch(e){}}
-  var saved=null;try{saved=localStorage.getItem('lang2')}catch(e){}
+    d.title=(l==='vi'?'Lê Viễn Du':'Le Vien Du')+' · SAP ABAP Developer';var im=d.querySelector('.pic');if(im)im.alt=l==='vi'?'Ảnh chân dung Lê Viễn Du':'Portrait of Le Vien Du';
+    try{sessionStorage.setItem('lang3',l)}catch(e){}}
+  var saved=null;try{saved=sessionStorage.getItem('lang3')}catch(e){}
   setLang(saved||'en');
   d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set)})});
 
