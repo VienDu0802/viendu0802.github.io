@@ -58,7 +58,8 @@ header nav a:hover{color:var(--ink)}
 #progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding:88px 0 72px}
+.hero{position:relative;display:grid;grid-template-columns:1.25fr 1fr;grid-template-areas:"text pic" "text term";column-gap:48px;align-content:center;padding:88px 0 72px}
+.hero .txt{grid-area:text;align-self:center}
 h1{font:700 clamp(2.8rem,8vw,6.2rem)/.92 var(--display);white-space:nowrap;letter-spacing:-.055em;margin:0 0 26px}
 .role{font:500 15px var(--mono);color:var(--accent);margin:0 0 18px}
 .lede{max-width:46ch;color:var(--muted);font-size:1.12rem;margin:0 0 32px}
@@ -73,14 +74,15 @@ h1{font:700 clamp(2.8rem,8vw,6.2rem)/.92 var(--display);white-space:nowrap;lette
 .mail-btn{all:unset;cursor:pointer;font:500 14px var(--mono);color:var(--muted);border-bottom:1px dashed var(--line);padding:6px 0}
 .mail-btn:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .mail-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.who{display:flex;align-items:center;gap:16px;margin:0 0 22px}
-.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 28%;
-  border:2px solid var(--accent);box-shadow:0 0 0 6px var(--glow2),0 14px 30px -14px rgba(10,24,48,.6);background:#fff}
-.who .role{margin:0}
+/* ảnh chân dung đặt đè góc terminal: người viết đoạn code bên dưới */
+.pic{grid-area:pic;justify-self:end;align-self:end;position:relative;z-index:2;margin:0 30px -62px 0;
+  width:152px;height:152px;border-radius:50%;object-fit:cover;object-position:50% 26%;background:var(--bg);
+  border:3px solid var(--accent);box-shadow:0 0 0 7px var(--bg),0 0 0 8px var(--line),0 26px 40px -18px rgba(10,24,48,.65);
+  transform:translate(var(--px,0),var(--py,0));transition:transform .3s ease-out}
 .mail:hover{color:var(--ink)}
 
 /* terminal */
-.term{background:var(--code-bg);color:var(--code-ink);border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08);overflow:hidden;transform:rotate(-1.2deg)}
+.term{grid-area:term;align-self:start;background:var(--code-bg);color:var(--code-ink);border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08);overflow:hidden;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-1.2deg);transition:transform .3s ease-out}
 .term .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.08);font:12px var(--mono);color:var(--cmt)}
 .term .bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
 .term .bar span{margin-left:8px}
@@ -99,14 +101,20 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
 .deco{position:absolute;pointer-events:none;z-index:-1;--o:.5;opacity:var(--o)}
 .js .deco{opacity:0;transform:translateY(26px);transition:opacity 2.2s ease,transform 2.8s ease}
 .js .deco.in{opacity:var(--o);transform:none}
-.deco.alv{width:600px;height:400px;right:-150px;top:70px;rotate:-4deg;filter:blur(3px);--o:.55;
-  border:1px solid var(--line);border-radius:6px;
-  background:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 24%,transparent) 0 46px,transparent 46px),
-   repeating-linear-gradient(to bottom,transparent 0 45px,var(--line) 45px 46px),
-   repeating-linear-gradient(to right,transparent 0 149px,var(--line) 149px 150px);
-  -webkit-mask-image:linear-gradient(to left,#000 5%,transparent 85%);mask-image:linear-gradient(to left,#000 5%,transparent 85%)}
-.deco.code{margin:0;right:-30px;top:110px;font:400 14px/1.8 var(--mono);color:var(--muted);white-space:pre;filter:blur(2.5px);--o:.3;
-  -webkit-mask-image:linear-gradient(to left,#000 30%,transparent 100%);mask-image:linear-gradient(to left,#000 30%,transparent 100%)}
+/* B1: code ABAP trôi chậm sau cột phải của hero */
+.deco.flow{top:0;bottom:0;left:52%;right:-40px;overflow:hidden;--o:.55;
+  -webkit-mask-image:radial-gradient(ellipse 65% 55% at 55% 50%,#000 15%,transparent 78%);mask-image:radial-gradient(ellipse 65% 55% at 55% 50%,#000 15%,transparent 78%)}
+.deco.flow pre{margin:0;font:400 13px/1.95 var(--mono);color:var(--muted);white-space:pre;filter:blur(1.3px);animation:drift 120s linear infinite}
+@keyframes drift{to{transform:translateY(-50%)}}
+/* B3: sơ đồ tích hợp có gói dữ liệu chạy */
+.deco.net{width:520px;right:-60px;top:34px;--o:.85;color:var(--muted);
+  -webkit-mask-image:linear-gradient(to left,#000 70%,transparent);mask-image:linear-gradient(to left,#000 70%,transparent)}
+.deco.net svg{display:block;width:100%;height:auto;overflow:visible}
+.net .node{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.net .node.sap{stroke:var(--accent)}
+.net text{font:500 13px var(--mono);fill:currentColor}
+.net .wire{fill:none;stroke:var(--line);stroke-width:1.5}
+.net circle{fill:var(--accent)}
 .deco.orbit{width:560px;height:560px;right:-200px;top:20px;border-radius:50%;filter:blur(2px);--o:.6;
   background:repeating-radial-gradient(circle,transparent 0 50px,var(--line) 50px 52px);
   -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:radial-gradient(closest-side,#000 30%,transparent 100%)}
@@ -120,7 +128,11 @@ h2{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.04em;m
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span,.chips span{font:500 12.5px var(--mono);padding:3px 9px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:var(--surface)}
 .case dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:14px 20px}
-.case dt{font:500 13px var(--mono);color:var(--accent);padding-top:4px}
+.case dt{font:500 13px var(--mono);color:var(--accent);padding-top:4px;display:flex;align-items:center;gap:9px;align-self:start}
+.case dt::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:2px solid var(--line);transition:background .45s,border-color .45s,box-shadow .45s}
+.case dt.lit::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--glow2)}
+.js .case dd{transition:color .6s}
+.js .case dd.lit{color:var(--ink)}
 .case dd{margin:0;color:var(--muted)}
 .case dd b{color:var(--ink);font-weight:500}
 
@@ -157,16 +169,18 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
   header nav{order:3;width:100%;overflow-x:auto;gap:22px;padding:2px 0 8px;white-space:nowrap}
   header nav a{padding:6px 0}
   .deco{scale:.62;--o:.35}
-  .deco.code{display:none}
-  .hero{grid-template-columns:1fr;padding:56px 0 48px;gap:44px}
-  .term{transform:none}
+  .deco.flow{left:0;right:0;--o:.3}
+  .deco.net{position:relative;scale:1;width:100%;right:auto;top:auto;margin:-26px 0 6px;--o:.7;-webkit-mask-image:none;mask-image:none}
+  .hero{grid-template-columns:1fr;grid-template-areas:"pic" "text" "term";padding:44px 0 48px;row-gap:0}
+  .pic{justify-self:start;width:112px;height:112px;margin:0 0 22px;transform:none}
+  .hero .term{margin-top:40px;transform:none}
   .case,.proj{grid-template-columns:1fr;gap:10px}
   .case dl{grid-template-columns:1fr;gap:2px 0}
   .case dt{padding-top:10px}
   .skills{grid-template-columns:1fr}
   section{padding-top:64px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.js .deco{opacity:var(--o);transform:none;transition:none}#progress{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.js .deco{opacity:var(--o);transform:none;transition:none}#progress{display:none}.deco.flow pre{animation:none}.pic,.term{transition:none}}
 </style>
 </head>
 <body>
@@ -192,11 +206,35 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
 <div class="wrap">
 
 <div class="hero">
-  <div>
-    <div class="who">
-      <img class="avatar" src="avatar.jpg" width="84" height="84" alt="Ảnh chân dung Lê Viễn Du" decoding="async">
-      <p class="role"><span lang="vi">Lập trình viên SAP ABAP · TP. Hồ Chí Minh</span><span lang="en">SAP ABAP Developer · Ho Chi Minh City</span></p>
-    </div>
+  <div class="deco flow" aria-hidden="true"><pre>METHOD sync_material.
+  SELECT matnr, werks FROM marc
+    INTO TABLE @DATA(lt_marc)
+    WHERE werks IN @s_werks.
+  LOOP AT lt_marc ASSIGNING FIELD-SYMBOL(&lt;ls&gt;).
+    APPEND VALUE #( id = &lt;ls&gt;-matnr ) TO rt_queue.
+  ENDLOOP.
+ENDMETHOD.
+
+METHOD /iwbep/if_mgw_appl_srv_runtime~create_deep_entity.
+  io_data_provider->read_entry_data(
+    IMPORTING es_data = ls_header ).
+  validate( ls_header ).
+  map_to_target( ls_header ).
+ENDMETHOD.
+
+cl_salv_table=>factory(
+  IMPORTING r_salv_table = DATA(lo_alv)
+  CHANGING  t_table      = gt_result ).
+lo_alv->display( ).
+
+CALL FUNCTION 'BAPI_ACC_DOCUMENT_POST'
+  EXPORTING documentheader = ls_head
+  TABLES    accountgl      = lt_gl
+            return         = lt_return.
+</pre></div>
+  <img class="pic" src="avatar.jpg" width="152" height="152" alt="Ảnh chân dung Lê Viễn Du" fetchpriority="high">
+  <div class="txt">
+    <p class="role"><span lang="vi">Lập trình viên SAP ABAP · TP. Hồ Chí Minh</span><span lang="en">SAP ABAP Developer · Ho Chi Minh City</span></p>
     <h1>Lê Viễn Du</h1>
     <p class="lede">
       <span lang="vi">Tôi làm SAP ABAP hơn 2 năm, chủ yếu là RICEFW trên S/4HANA và ECC cho các doanh nghiệp bán lẻ và sản xuất. Việc tôi làm nhiều nhất là nối SAP với các hệ thống khác, viết báo cáo ALV cho những truy vấn phức tạp, và lần ra nguyên nhân khi số liệu trên production bị lệch.</span>
@@ -218,9 +256,26 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
 </div>
 
 <section id="cases" aria-labelledby="h-cases">
-  <div class="deco alv" aria-hidden="true"></div>
   <p class="eyebrow">Case study</p>
   <h2 id="h-cases"><span lang="vi">Vài lỗi khó tôi đã gỡ</span><span lang="en">Problems I tracked down</span></h2>
+  <div class="deco net" aria-hidden="true">
+    <svg viewBox="0 0 520 200" focusable="false">
+      <path id="w1" class="wire" d="M128 100 H212"/>
+      <path id="w2" class="wire" d="M300 100 C344 100 346 36 390 36"/>
+      <path id="w3" class="wire" d="M300 100 H390"/>
+      <path id="w4" class="wire" d="M300 100 C344 100 346 164 390 164"/>
+      <rect class="node sap" x="18" y="78" width="110" height="44" rx="10"/><text x="73" y="105" text-anchor="middle">SAP ECC</text>
+      <rect class="node" x="212" y="78" width="88" height="44" rx="10"/><text x="256" y="105" text-anchor="middle">PI/PO</text>
+      <rect class="node" x="390" y="16" width="112" height="40" rx="10"/><text x="446" y="41" text-anchor="middle">Bank</text>
+      <rect class="node" x="390" y="80" width="112" height="40" rx="10"/><text x="446" y="105" text-anchor="middle">WMS</text>
+      <rect class="node" x="390" y="144" width="112" height="40" rx="10"/><text x="446" y="169" text-anchor="middle">REST API</text>
+      <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+      <circle r="4"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w1"/></animateMotion></circle>
+      <circle r="4"><animateMotion dur="3.2s" begin=".4s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+      <circle r="4"><animateMotion dur="2.8s" begin="1s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+      <circle r="4"><animateMotion dur="3.4s" begin="1.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w4"/></animateMotion></circle>
+    </svg>
+  </div>
 
   <article class="case reveal">
     <div>
@@ -276,13 +331,6 @@ footer{padding:26px 0 40px;color:var(--muted);font:13px var(--mono)}
 </section>
 
 <section id="skills" aria-labelledby="h-skills">
-  <pre class="deco code" aria-hidden="true">METHOD map_payload.
-  LOOP AT it_items ASSIGNING FIELD-SYMBOL(&lt;ls_item&gt;).
-    &lt;ls_item&gt;-amount = &lt;ls_item&gt;-amount * 100.
-  ENDLOOP.
-  rt_result = VALUE #( FOR ls IN it_items
-                       ( id = ls-id ) ).
-ENDMETHOD.</pre>
   <p class="eyebrow"><span lang="vi">Kỹ năng</span><span lang="en">Skills and technology</span></p>
   <h2 id="h-skills"><span lang="vi">Những thứ tôi dùng hằng ngày</span><span lang="en">Daily toolbox</span></h2>
   <div class="skills">
@@ -365,6 +413,31 @@ ENDMETHOD.</pre>
       b.replaceWith(a);a.focus();
     });
   });
+
+  /* B1: nhân đôi đoạn code để vòng trôi liền mạch */
+  var flow=d.querySelector('.deco.flow pre');if(flow)flow.textContent+='\n'+flow.textContent;
+
+  /* B3: dừng gói dữ liệu khi người xem chọn giảm chuyển động */
+  var net=d.querySelector('.deco.net svg');if(net&&reduce&&net.pauseAnimations)net.pauseAnimations();
+
+  /* D4: terminal nghiêng theo chuột, ảnh trượt nhiều hơn để có chiều sâu */
+  var hero=d.querySelector('.hero');
+  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)').matches){
+    var term=d.querySelector('.term'),pic=d.querySelector('.pic');
+    hero.addEventListener('pointermove',function(e){
+      var r=term.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;
+      x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));
+      term.style.setProperty('--ry',(x*12)+'deg');term.style.setProperty('--rx',(-y*10)+'deg');
+      pic.style.setProperty('--px',(x*22)+'px');pic.style.setProperty('--py',(y*16)+'px');
+    });
+    hero.addEventListener('pointerleave',function(){['--rx','--ry'].forEach(function(v){term.style.removeProperty(v)});['--px','--py'].forEach(function(v){pic.style.removeProperty(v)})});
+  }
+
+  /* D3: từng bước trong case study sáng lên khi cuộn tới */
+  var steps=d.querySelectorAll('.case dd');
+  function lit(dd){dd.classList.add('lit');if(dd.previousElementSibling)dd.previousElementSibling.classList.add('lit')}
+  if(!('IntersectionObserver' in window)||reduce){steps.forEach(lit)}
+  else{var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){lit(e.target);so.unobserve(e.target)}})},{rootMargin:'0px 0px -38% 0px'});steps.forEach(function(e){so.observe(e)})}
 
   /* thanh tiến trình cuộn */
   var bar=d.getElementById('progress'),tick=false;
